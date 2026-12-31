@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "arc-specs-ponytail",
+  "version": "2.3.0",
+  "displayName": "Arc Specs Integration: Ponytail",
+  "description": "Integration plugin that routes Arc Specs build handoff, audit, and review work to the installed Ponytail skill suite, with inline fallbacks. Bundles routing only. Depends on the arc-specs plugin.",
+  "author": {
+    "name": "Chethan Kumar Jagadish Ulavi",
+    "url": "https://github.com/Chethankumar443"
+  },
+  "license": "MIT",
+  "keywords": [
+    "arc-specs",
+    "integration",
+    "ponytail",
+    "audit",
+    "review",
+    "handoff"
+  ]
+}

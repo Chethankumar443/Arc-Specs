@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "arc-specs-prompt-translator",
+  "version": "2.3.0",
+  "displayName": "Arc Specs Integration: prompt-translator",
+  "description": "Integration plugin that uses the installed prompt-translator skill for Arc Specs Raw-to-Pro translation while Arc Specs assumptions, traceability, and command policy stay authoritative. Depends on the arc-specs plugin.",
+  "author": {
+    "name": "Chethan Kumar Jagadish Ulavi",
+    "url": "https://github.com/Chethankumar443"
+  },
+  "license": "MIT",
+  "keywords": [
+    "arc-specs",
+    "integration",
+    "prompt-translator",
+    "raw-to-pro",
+    "planning"
+  ]
+}

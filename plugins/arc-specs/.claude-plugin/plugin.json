@@ -1,0 +1,21 @@
+{
+  "name": "arc-specs",
+  "displayName": "Arc Specs (Required)",
+  "version": "2.3.0",
+  "description": "Required core plugin. Packages the complete Arc Specs skill: right-sized planning, DEC-xx/FR-xx traceability, deterministic verification, architecture review, and evidence-backed converge, with no third-party dependencies or automatic hooks.",
+  "author": {
+    "name": "Chethan Kumar Jagadish Ulavi",
+    "url": "https://github.com/Chethankumar443"
+  },
+  "license": "MIT",
+  "keywords": [
+    "arc-specs",
+    "spec",
+    "planning",
+    "architecture-review",
+    "traceability",
+    "requirements",
+    "validator"
+  ],
+  "defaultEnabled": true
+}

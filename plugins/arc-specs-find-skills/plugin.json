@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "arc-specs-find-skills",
+  "version": "2.3.0",
+  "displayName": "Arc Specs Integration: find-skills",
+  "description": "Integration plugin that runs find-skills discovery once after an Arc Specs Standard or Full stack lock, with user-approved installs and no automatic installs. Depends on the arc-specs plugin.",
+  "author": {
+    "name": "Chethan Kumar Jagadish Ulavi",
+    "url": "https://github.com/Chethankumar443"
+  },
+  "license": "MIT",
+  "keywords": [
+    "arc-specs",
+    "integration",
+    "find-skills",
+    "skills",
+    "discovery"
+  ]
+}

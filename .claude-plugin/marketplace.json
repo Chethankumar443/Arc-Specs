@@ -1,0 +1,80 @@
+{
+  "name": "arc-specs",
+  "owner": {
+    "name": "Chethan Kumar Jagadish Ulavi",
+    "url": "https://github.com/Chethankumar443"
+  },
+  "description": "Arc Specs plugins: the required core skill, a cloud-session edition, and opt-in companion integrations.",
+  "version": "2.3.0",
+  "plugins": [
+    {
+      "name": "arc-specs",
+      "source": "./plugins/arc-specs",
+      "description": "Required core plugin. Packages the complete Arc Specs skill: right-sized planning, DEC-xx/FR-xx traceability, deterministic verification, architecture review, and evidence-backed converge, with no third-party dependencies or automatic hooks.",
+      "category": "required",
+      "tags": [
+        "arc-specs",
+        "spec",
+        "planning",
+        "architecture-review",
+        "traceability",
+        "requirements",
+        "validator"
+      ]
+    },
+    {
+      "name": "arc-specs-cloud",
+      "source": "./plugins/arc-specs-cloud",
+      "description": "Cloud-session edition of Arc Specs for remote, web, and cloud agent environments. Same workflow and validator without assumptions about local installs, hooks, or user configuration. Depends on the arc-specs plugin.",
+      "category": "cloud",
+      "tags": [
+        "arc-specs",
+        "cloud",
+        "remote",
+        "web",
+        "planning",
+        "spec"
+      ]
+    },
+    {
+      "name": "arc-specs-ponytail",
+      "source": "./plugins/arc-specs-ponytail",
+      "description": "Integration plugin that routes Arc Specs build handoff, audit, and review work to the installed Ponytail skill suite, with inline fallbacks. Bundles routing only. Depends on the arc-specs plugin.",
+      "category": "integration",
+      "tags": [
+        "arc-specs",
+        "integration",
+        "ponytail",
+        "audit",
+        "review",
+        "handoff"
+      ]
+    },
+    {
+      "name": "arc-specs-find-skills",
+      "source": "./plugins/arc-specs-find-skills",
+      "description": "Integration plugin that runs find-skills discovery once after an Arc Specs Standard or Full stack lock, with user-approved installs and no automatic installs. Depends on the arc-specs plugin.",
+      "category": "integration",
+      "tags": [
+        "arc-specs",
+        "integration",
+        "find-skills",
+        "skills",
+        "discovery"
+      ]
+    },
+    {
+      "name": "arc-specs-prompt-translator",
+      "source": "./plugins/arc-specs-prompt-translator",
+      "description": "Integration plugin that uses the installed prompt-translator skill for Arc Specs Raw-to-Pro translation while Arc Specs assumptions, traceability, and command policy stay authoritative. Depends on the arc-specs plugin.",
+      "category": "integration",
+      "tags": [
+        "arc-specs",
+        "integration",
+        "prompt-translator",
+        "raw-to-pro",
+        "planning"
+      ]
+    }
+  ]
+}

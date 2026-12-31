@@ -1,0 +1,59 @@
+#!/bin/sh
+# arc-specs pre-commit hook
+# managed-by: arc-specs-installer
+#
+# Validates Arc Specs docs in this repository before commit.
+# It runs only when docs/DECISIONS.md, docs/SPEC.md, and docs/PLAN.md all exist.
+# It never installs anything and never runs application build/test/deploy commands.
+
+set -u
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+
+if [ ! -f "$ROOT/docs/DECISIONS.md" ] || [ ! -f "$ROOT/docs/SPEC.md" ] || [ ! -f "$ROOT/docs/PLAN.md" ]; then
+  exit 0
+fi
+
+VALIDATOR="${ARC_SPECS_VALIDATOR:-}"
+if [ -z "$VALIDATOR" ]; then
+  # The installer replaces @VALIDATOR@ with a quoted absolute path.
+  VALIDATOR=@VALIDATOR@
+fi
+
+if [ ! -f "$VALIDATOR" ] && [ -f "$ROOT/scripts/verify_specs.py" ]; then
+  VALIDATOR="$ROOT/scripts/verify_specs.py"
+fi
+
+if [ ! -f "$VALIDATOR" ]; then
+  echo "arc-specs: validator not found. Set ARC_SPECS_VALIDATOR or reinstall with scripts/install.py." >&2
+  exit 1
+fi
+
+PROFILE=standard
+if [ -f "$ROOT/docs/TESTING.md" ]; then
+  PROFILE=full
+fi
+
+set -- --root "$ROOT" --profile "$PROFILE"
+if [ -f "$ROOT/docs/NAVIGATION.md" ]; then
+  set -- "$@" --ui
+fi
+if [ -f "$ROOT/docs/DEPLOYMENT.md" ]; then
+  set -- "$@" --deploy
+fi
+if [ -f "$ROOT/docs/EVIDENCE.md" ]; then
+  set -- "$@" --evidence
+fi
+
+PY_CHECK='import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)'
+
+if command -v python3 >/dev/null 2>&1 && python3 -c "$PY_CHECK" >/dev/null 2>&1; then
+  exec python3 "$VALIDATOR" "$@"
+elif command -v python >/dev/null 2>&1 && python -c "$PY_CHECK" >/dev/null 2>&1; then
+  exec python "$VALIDATOR" "$@"
+elif command -v py >/dev/null 2>&1 && py -3 -c "$PY_CHECK" >/dev/null 2>&1; then
+  exec py -3 "$VALIDATOR" "$@"
+else
+  echo "arc-specs: Python 3.10+ not found; skipping documentation validation." >&2
+  exit 0
+fi

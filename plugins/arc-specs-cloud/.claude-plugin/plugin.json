@@ -1,0 +1,23 @@
+{
+  "name": "arc-specs-cloud",
+  "displayName": "Arc Specs Cloud",
+  "version": "2.3.0",
+  "description": "Cloud-session edition of Arc Specs for remote, web, and cloud agent environments. Same workflow and validator without assumptions about local installs, hooks, or user configuration. Depends on the arc-specs plugin.",
+  "author": {
+    "name": "Chethan Kumar Jagadish Ulavi",
+    "url": "https://github.com/Chethankumar443"
+  },
+  "license": "MIT",
+  "keywords": [
+    "arc-specs",
+    "cloud",
+    "remote",
+    "web",
+    "planning",
+    "spec"
+  ],
+  "defaultEnabled": true,
+  "dependencies": [
+    "arc-specs"
+  ]
+}

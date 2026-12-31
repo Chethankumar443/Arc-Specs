@@ -1,0 +1,68 @@
+{
+  "name": "arc-specs",
+  "interface": {
+    "displayName": "Arc Specs"
+  },
+  "plugins": [
+    {
+      "name": "arc-specs",
+      "source": {
+        "source": "local",
+        "path": "./plugins/arc-specs"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "arc-specs-cloud",
+      "source": {
+        "source": "local",
+        "path": "./plugins/arc-specs-cloud"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "arc-specs-ponytail",
+      "source": {
+        "source": "local",
+        "path": "./plugins/arc-specs-ponytail"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "arc-specs-find-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/arc-specs-find-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "arc-specs-prompt-translator",
+      "source": {
+        "source": "local",
+        "path": "./plugins/arc-specs-prompt-translator"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
