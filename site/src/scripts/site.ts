@@ -1,7 +1,7 @@
-// Page behaviour shared by every route. Astro's ClientRouter swaps the body
-// on navigation and fires astro:page-load; everything here is idempotent and
-// tears itself down on astro:before-swap.
+// Page behaviour shared by every route. The site uses Astro's ClientRouter,
+// so every handler is attached on astro:page-load and removed on before-swap.
 
+const INTRO_HOLD_MS = 2300;
 const INTRO_LEAVE_MS = 520;
 
 let cleanupPage: (() => void) | null = null;
@@ -12,47 +12,39 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function finishIntro(intro: HTMLElement, onDone: () => void) {
-  const done = () => {
-    const hook = (window as unknown as { __aolIntroDone?: () => void })
-      .__aolIntroDone;
-    if (typeof hook === "function") {
-      hook();
-    } else {
-      intro.hidden = true;
-      intro.classList.remove("is-playing", "is-leaving");
-      document.documentElement.classList.remove("intro-active");
-    }
-    onDone();
-  };
+function finishIntro(intro: HTMLElement) {
   intro.classList.add("is-leaving");
-  window.setTimeout(done, INTRO_LEAVE_MS);
+  window.setTimeout(() => {
+    intro.hidden = true;
+    intro.classList.remove("is-playing", "is-leaving");
+    document.documentElement.classList.remove("intro-active");
+    // Deep links such as /playbooks/#grill can only scroll once the intro
+    // overlay releases the page.
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      const target = document.getElementById(decodeURIComponent(hash));
+      if (target) target.scrollIntoView({ block: "start" });
+    }
+  }, INTRO_LEAVE_MS);
 }
 
-function playIntro(onDone: () => void) {
+function playIntro() {
   const intro = document.getElementById("intro");
-  if (!intro || intro.hidden || introStarted) {
-    onDone();
+  if (!intro) return;
+  // Show the intro only once per visit and never for reduced-motion users.
+  if (introStarted || prefersReducedMotion()) {
+    intro.hidden = true;
     return;
   }
   introStarted = true;
+  intro.hidden = false;
+  document.documentElement.classList.add("intro-active");
 
-  let leaving = false;
-
-  const finish = () => {
-    if (leaving) return;
-    leaving = true;
-    finishIntro(intro, onDone);
-  };
-
-  // Let the browser paint the cover before the animation begins.
   requestAnimationFrame(() => {
     requestAnimationFrame(() => intro.classList.add("is-playing"));
   });
 
-  // Auto-dismiss after ~3 seconds total (2.5s hold + 0.5s transition).
-  const maxWait = prefersReducedMotion() ? 60 : 2500;
-  window.setTimeout(finish, maxWait);
+  window.setTimeout(() => finishIntro(intro), INTRO_HOLD_MS);
 }
 
 function initPage() {
@@ -63,47 +55,39 @@ function initPage() {
 
   const cleanups: Array<() => void> = [];
 
-  // Sticky header hairline + scroll-progress fallback when scroll() is unsupported.
+  // Header hairline + scroll progress bar.
   const header = document.getElementById("site-header");
   const scrollBar = document.querySelector<HTMLElement>(".scroll-progress");
-  const needsScrollFallback =
-    scrollBar && !CSS.supports("animation-timeline", "scroll()");
-  if (header || needsScrollFallback) {
+  if (header || scrollBar) {
     const onScroll = () => {
       if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
-      if (needsScrollFallback && scrollBar) {
-        const scrollable =
-          document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollBar) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
         const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
         scrollBar.style.transform = `scaleX(${pct})`;
       }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    cleanups.push(() => window.removeEventListener("scroll", onScroll));
+    window.addEventListener("resize", onScroll);
+    cleanups.push(() => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    });
   }
 
-  // Close the mobile menu as soon as a link inside it is used.
+  // Close the mobile menu after choosing a link.
   document.querySelectorAll<HTMLDetailsElement>(".nav-mobile").forEach((details) => {
-    const onLinkClick = () => {
-      details.open = false;
-    };
-    details.addEventListener("click", (event) => {
+    const onClick = (event: Event) => {
       const target = event.target as HTMLElement | null;
-      if (target?.closest("a")) onLinkClick();
-    });
-    const onToggle = () => {
-      details.classList.toggle("is-open", details.open);
+      if (target?.closest("a")) details.open = false;
     };
-    details.addEventListener("toggle", onToggle);
-    cleanups.push(() => details.removeEventListener("toggle", onToggle));
+    details.addEventListener("click", onClick);
+    cleanups.push(() => details.removeEventListener("click", onClick));
   });
 
-  // Scroll reveals: visible by default, softly lifted into place once in view.
-  const revealItems = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-reveal]"),
-  );
-
+  // Scroll reveals.
+  const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
   if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
     revealItems.forEach((item) => item.classList.add("is-visible"));
   } else {
@@ -116,13 +100,13 @@ function initPage() {
           }
         });
       },
-      { rootMargin: "0px 0px -7% 0px", threshold: 0.06 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
     );
     revealItems.forEach((item) => observer.observe(item));
     cleanups.push(() => observer.disconnect());
   }
 
-  // Copy buttons rendered in static HTML (the Command component).
+  // Copy buttons (Command component).
   const copyFallback = (text: string): boolean => {
     try {
       const area = document.createElement("textarea");
@@ -140,51 +124,106 @@ function initPage() {
     }
   };
 
-  document
-    .querySelectorAll<HTMLButtonElement>(".copy-btn[data-copy]")
-    .forEach((button) => {
-      const text = button.getAttribute("data-copy") || "";
-      const labelEl = button.querySelector<HTMLElement>(".copy-btn__text");
-      let timer: number | null = null;
-      const onClick = async () => {
-        let ok = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-          }
-        } catch {
-          ok = false;
+  document.querySelectorAll<HTMLButtonElement>(".copy-btn[data-copy]").forEach((button) => {
+    const text = button.getAttribute("data-copy") || "";
+    const labelEl = button.querySelector<HTMLElement>(".copy-btn__text");
+    let timer: number | null = null;
+    const onClick = async () => {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
         }
-        if (!ok) ok = copyFallback(text);
-        if (!ok) return;
-        button.classList.add("is-copied");
-        if (labelEl) labelEl.textContent = "Copied";
-        if (timer) window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          button.classList.remove("is-copied");
-          if (labelEl) labelEl.textContent = "Copy";
-        }, 1900);
-      };
-      button.addEventListener("click", onClick);
+      } catch {
+        ok = false;
+      }
+      if (!ok) ok = copyFallback(text);
+      if (!ok) return;
+      button.classList.add("is-copied");
+      if (labelEl) labelEl.textContent = "Copied";
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.classList.remove("is-copied");
+        if (labelEl) labelEl.textContent = "Copy";
+      }, 1700);
+    };
+    button.addEventListener("click", onClick);
+    cleanups.push(() => {
+      button.removeEventListener("click", onClick);
+      if (timer) window.clearTimeout(timer);
+    });
+  });
+
+  // Accessible tabs: [data-tabs] container holds [role=tab] buttons with
+  // aria-controls pointing at [role=tabpanel] elements anywhere on the page.
+  document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((group) => {
+    const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    if (!tabs.length) return;
+
+    const activate = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((other) => {
+        const selected = other === tab;
+        other.setAttribute("aria-selected", selected ? "true" : "false");
+        other.tabIndex = selected ? 0 : -1;
+        const panelId = other.getAttribute("aria-controls");
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.classList.toggle("is-active", selected);
+          panel.hidden = !selected;
+        }
+      });
+      if (focus) tab.focus();
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (current < 0) return;
+      let next = current;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activate(tabs[next], true);
+    };
+
+    tabs.forEach((tab) => {
+      const onClick = () => activate(tab);
+      tab.addEventListener("click", onClick);
+      tab.addEventListener("keydown", onKeyDown);
       cleanups.push(() => {
-        button.removeEventListener("click", onClick);
-        if (timer) window.clearTimeout(timer);
+        tab.removeEventListener("click", onClick);
+        tab.removeEventListener("keydown", onKeyDown);
       });
     });
 
-  cleanupPage = () => {
-    cleanups.forEach((fn) => fn());
-  };
+    // Deep links like /install/#installer or /#stages open the matching tab.
+    const applyHash = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (!target) return;
+      const panel = target.closest<HTMLElement>('[role="tabpanel"]');
+      const match = tabs.find((tab) => {
+        const panelId = tab.getAttribute("aria-controls");
+        return panelId === target.id || (panel && panelId === panel.id);
+      });
+      if (match) activate(match);
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    cleanups.push(() => window.removeEventListener("hashchange", applyHash));
+  });
+
+  cleanupPage = () => cleanups.forEach((fn) => fn());
 }
 
 function onPageLoad() {
   handledOnce = true;
   initPage();
-  const intro = document.getElementById("intro");
-  if (intro && !intro.hidden && !introStarted) {
-    playIntro(() => {});
-  }
+  playIntro();
 }
 
 document.addEventListener("astro:page-load", onPageLoad);
@@ -196,7 +235,6 @@ document.addEventListener("astro:before-swap", () => {
   }
 });
 
-// Fallback in case astro:page-load has already fired before this module ran.
 window.setTimeout(() => {
   if (!handledOnce) onPageLoad();
 }, 250);

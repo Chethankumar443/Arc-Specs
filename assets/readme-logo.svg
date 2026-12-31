@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-label="Arc Specs, a free planning and traceability Agent Skill">
-  <g transform="translate(108 28)">
-    <rect x="0" y="0" width="108" height="108" rx="24" fill="#123b2c"/>
-    <g transform="translate(25.6 24.6) scale(2.36)"><path d="M2.5 19A11.5 11.5 0 0 1 21.5 19H18.4A8.4 8.4 0 0 0 5.6 19ZM10.5 15A1.5 1.5 0 1 0 13.5 15A1.5 1.5 0 1 0 10.5 15ZM4 21.6H20V23.2H4Z" fill="#f7f4ec"/></g>
+  <g transform="translate(112 42)">
+    <rect width="116" height="116" rx="27.84" fill="#ff5f73"/>
+    <g transform="translate(3.48 3.48) scale(0.15577)">
+      <g transform="translate(0 100)"><path d="M400 50A50 50 0 0 0 450 100A50 50 0 0 1 500 150A50 50 0 0 0 550 200A50 50 0 0 1 600 250A50 50 0 0 1 550 300A50 50 0 0 0 500 350A50 50 0 0 1 450 400A50 50 0 0 0 400 450A50 50 0 0 1 350 500A50 50 0 0 1 300 450A50 50 0 0 0 250 400A50 50 0 0 1 200 350A50 50 0 0 0 150 300A50 50 0 0 1 100 250A50 50 0 0 1 150 200A50 50 0 0 0 200 150A50 50 0 0 1 250 100A50 50 0 0 0 300 50A50 50 0 0 1 350 0A50 50 0 0 1 400 50ZM200 250A50 50 0 0 0 250 300L450 300A50 50 0 0 0 500 250A50 50 0 0 0 450 200L250 200A50 50 0 0 0 200 250Z" fill="#ffffff"/></g>
+    </g>
   </g>
-  <text x="240" y="106" font-family="Georgia, 'Times New Roman', serif" font-size="80" fill="#1a1917">Arc Specs</text>
-  <text x="360" y="164" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#4e4c46">Spec it right. <tspan fill="#123b2c">Prove every change.</tspan></text>
-  <text x="360" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3" fill="#123b2c">PLANNING · DECISIONS · TRACEABILITY · EVIDENCE</text>
+  <text x="254" y="118" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="800" font-size="70" letter-spacing="-2.4" fill="#101828">ARC SPECS</text>
+  <text x="360" y="164" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="750" font-size="23" fill="#667085">SPEC IT RIGHT. <tspan fill="#ff5f73">PROVE EVERY CHANGE.</tspan></text>
+  <text x="360" y="198" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="700" font-size="12" letter-spacing="2.4" fill="#d94862">RIGHT-SIZED PLANNING · DECISION LEDGER · EVIDENCE</text>
 </svg>

@@ -520,3 +520,122 @@ export const repoTree = [
   { path: "README.md", note: "full documentation and instructions" },
   { path: "LICENSE", note: "MIT, © 2026 Chethan Kumar Jagadish Ulavi" },
 ];
+
+export interface ProfileCard {
+  key: "quick" | "standard" | "full";
+  name: string;
+  label: string;
+  when: string;
+  output: string;
+  bullets: string[];
+  stamp: string;
+}
+
+export const profiles: ProfileCard[] = [
+  {
+    key: "quick",
+    name: "Quick",
+    label: "No docs",
+    when: "Small projects, bug fixes and small changes with no high-risk trigger.",
+    output: "Chat-only scope, assumptions and acceptance checks.",
+    bullets: [
+      "Answers in chat, writes nothing",
+      "Up to 3 blocking questions in one batch",
+      "Escalates if a real risk appears",
+    ],
+    stamp: "01",
+  },
+  {
+    key: "standard",
+    name: "Standard",
+    label: "3 core files",
+    when: "Docs or traceability requested, multiple sessions or components, or a shared contract changes.",
+    output: "docs/SPEC.md, docs/PLAN.md, docs/DECISIONS.md and optional AGENTS.md.",
+    bullets: [
+      "Decision ledger with DEC-xx rows",
+      "Explicit AS-xx assumptions",
+      "Symmetric DEC <-> FR/NFR links",
+    ],
+    stamp: "02",
+  },
+  {
+    key: "full",
+    name: "Full",
+    label: "Phase gates",
+    when: "Money, permissions, privacy, safety, regulated data, migrations, multiple teams or long-lived production.",
+    output: "Standard plus TESTING.md, NAVIGATION.md, DEPLOYMENT.md and phase gates.",
+    bullets: [
+      "Testing and regression groups",
+      "UI navigation and deploy docs",
+      "Four phase gates bound to evidence",
+    ],
+    stamp: "03",
+  },
+];
+
+export interface ModeCard {
+  name: string;
+  writes: string;
+  body: string;
+  tone: "red" | "yellow" | "cream" | "ink";
+}
+
+export const modeCards: ModeCard[] = [
+  {
+    name: "Quick",
+    writes: "Nothing",
+    body: "Chat-only scope, acceptance checks or the smallest complete change.",
+    tone: "yellow",
+  },
+  {
+    name: "Plan",
+    writes: "Profile files",
+    body: "Spec, architecture review, plan, decisions and user-run validation.",
+    tone: "red",
+  },
+  {
+    name: "Grill",
+    writes: "Nothing",
+    body: "Opt-in exhaustive interview in numbered batches with defaults and deferrals.",
+    tone: "cream",
+  },
+  {
+    name: "Assess",
+    writes: "Nothing",
+    body: "Read-only feasibility comparison ending in Go, Clarify or No-go.",
+    tone: "ink",
+  },
+  {
+    name: "Converge",
+    writes: "Evidence.md",
+    body: "Tie delivered code and tests to FR/NFR using only your reported output.",
+    tone: "yellow",
+  },
+  {
+    name: "Audit",
+    writes: "Nothing by default",
+    body: "Ranked repository audit with file:line evidence and net savings.",
+    tone: "cream",
+  },
+  {
+    name: "Review",
+    writes: "Nothing by default",
+    body: "Diff or PR review against the locked spec, ending Ship or Fix first.",
+    tone: "red",
+  },
+];
+
+export interface LedgerRow {
+  id: string;
+  kind: string;
+  text: string;
+  link: string;
+  tone: string;
+}
+
+export const ledgerRows: LedgerRow[] = [
+  { id: "DEC-001", kind: "decision", text: "Right-size process to risk", link: "FR-001", tone: "locked" },
+  { id: "AS-001", kind: "assumption", text: "One team, two sessions", link: "revisit", tone: "watch" },
+  { id: "FR-003", kind: "requirement", text: "Every requirement has a test", link: "T-004", tone: "linked" },
+  { id: "EV-001", kind: "evidence", text: "Validator exited 0 (user-reported)", link: "Pass", tone: "pass" },
+];

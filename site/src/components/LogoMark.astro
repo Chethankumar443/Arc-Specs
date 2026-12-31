@@ -1,33 +1,37 @@
 ---
-import { LOGO_PATH, LOGO_VIEWBOX } from "@/data/logo";
+import { LOGO_PATH } from "@/data/logo";
 
 interface Props {
   class?: string;
-  size?: number | string;
+  bg?: string;
+  fg?: string;
   title?: string;
-  strokeWidth?: number;
+  /** Use the full-bleed square style (no rounded corners inside the SVG). */
+  square?: boolean;
 }
 
-const { class: className = "", size = 28, title, strokeWidth } = Astro.props;
+const {
+  class: className = "",
+  bg = "#ff5f73",
+  fg = "#ffffff",
+  title = "Arc Specs mark",
+  square = false,
+} = Astro.props;
 ---
 
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox={LOGO_VIEWBOX}
-  width={size}
-  height={size}
   class={className}
-  fill="none"
-  role={title ? "img" : undefined}
-  aria-hidden={title ? undefined : "true"}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  role="img"
   aria-label={title}
 >
-  {title && <title>{title}</title>}
-  <path
-    d={LOGO_PATH}
-    fill="currentColor"
-    stroke={strokeWidth ? "currentColor" : undefined}
-    stroke-width={strokeWidth}
-    stroke-linejoin="round"
-  />
+  <title>{title}</title>
+  {!square && <rect width="64" height="64" rx="15" fill={bg} />}
+  {square && <rect width="64" height="64" fill={bg} />}
+  <g transform="translate(1.9 1.9) scale(0.086)">
+    <g transform="translate(0 100)">
+      <path d={LOGO_PATH} fill={fg} />
+    </g>
+  </g>
 </svg>

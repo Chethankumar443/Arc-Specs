@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64">
-  <rect x="0" y="0" width="24" height="24" rx="5.5" fill="#123b2c"/>
-  <g transform="translate(3.12 2.68) scale(0.74)"><path d="M2.5 19A11.5 11.5 0 0 1 21.5 19H18.4A8.4 8.4 0 0 0 5.6 19ZM10.5 15A1.5 1.5 0 1 0 13.5 15A1.5 1.5 0 1 0 10.5 15ZM4 21.6H20V23.2H4Z" fill="#f7f4ec"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g transform="translate(0 0)">
+    <rect width="64" height="64" rx="15.36" fill="#ff5f73"/>
+    <g transform="translate(1.92 1.92) scale(0.08594)">
+      <g transform="translate(0 100)"><path d="M400 50A50 50 0 0 0 450 100A50 50 0 0 1 500 150A50 50 0 0 0 550 200A50 50 0 0 1 600 250A50 50 0 0 1 550 300A50 50 0 0 0 500 350A50 50 0 0 1 450 400A50 50 0 0 0 400 450A50 50 0 0 1 350 500A50 50 0 0 1 300 450A50 50 0 0 0 250 400A50 50 0 0 1 200 350A50 50 0 0 0 150 300A50 50 0 0 1 100 250A50 50 0 0 1 150 200A50 50 0 0 0 200 150A50 50 0 0 1 250 100A50 50 0 0 0 300 50A50 50 0 0 1 350 0A50 50 0 0 1 400 50ZM200 250A50 50 0 0 0 250 300L450 300A50 50 0 0 0 500 250A50 50 0 0 0 450 200L250 200A50 50 0 0 0 200 250Z" fill="#ffffff"/></g>
+    </g>
+  </g>
 </svg>

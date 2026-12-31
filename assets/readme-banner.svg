@@ -1,36 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Arc Specs: Spec it right. Prove every change.">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a2a1f"/>
-      <stop offset="1" stop-color="#123b2c"/>
+      <stop offset="0" stop-color="#f7f9ff"/>
+      <stop offset="0.6" stop-color="#eef3ff"/>
+      <stop offset="1" stop-color="#fff1f6"/>
     </linearGradient>
   </defs>
-  <rect width="1280" height="420" rx="26" fill="url(#bg)"/>
-  <g opacity="0.12" stroke="#f7f4ec" stroke-width="1">
-    <path d="M0 70H1280M0 140H1280M0 210H1280M0 280H1280M0 350H1280"/>
+  <rect width="1280" height="420" rx="28" fill="url(#bg)" stroke="#e4e9f2"/>
+  <circle cx="1190" cy="20" r="240" fill="#ffd3e2" opacity="0.4"/>
+  <circle cx="40" cy="420" r="240" fill="#c9dcff" opacity="0.38"/>
+  <g transform="translate(64 56)">
+    <rect width="96" height="96" rx="23.04" fill="#ff5f73"/>
+    <g transform="translate(2.88 2.88) scale(0.12891)">
+      <g transform="translate(0 100)"><path d="M400 50A50 50 0 0 0 450 100A50 50 0 0 1 500 150A50 50 0 0 0 550 200A50 50 0 0 1 600 250A50 50 0 0 1 550 300A50 50 0 0 0 500 350A50 50 0 0 1 450 400A50 50 0 0 0 400 450A50 50 0 0 1 350 500A50 50 0 0 1 300 450A50 50 0 0 0 250 400A50 50 0 0 1 200 350A50 50 0 0 0 150 300A50 50 0 0 1 100 250A50 50 0 0 1 150 200A50 50 0 0 0 200 150A50 50 0 0 1 250 100A50 50 0 0 0 300 50A50 50 0 0 1 350 0A50 50 0 0 1 400 50ZM200 250A50 50 0 0 0 250 300L450 300A50 50 0 0 0 500 250A50 50 0 0 0 450 200L250 200A50 50 0 0 0 200 250Z" fill="#ffffff"/></g>
+    </g>
   </g>
-  <g transform="translate(68 62)">
-    <rect x="0" y="0" width="122" height="122" rx="28" fill="#f7f4ec"/>
-    <g transform="translate(28.9 27.8) scale(2.67)"><path d="M2.5 19A11.5 11.5 0 0 1 21.5 19H18.4A8.4 8.4 0 0 0 5.6 19ZM10.5 15A1.5 1.5 0 1 0 13.5 15A1.5 1.5 0 1 0 10.5 15ZM4 21.6H20V23.2H4Z" fill="#123b2c"/></g>
+  <text x="186" y="102" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.6" fill="#101828">ARC SPECS</text>
+  <text x="188" y="134" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="2.4" fill="#667085">RIGHT-SIZED PLANNING · DECISION LEDGER · EVIDENCE</text>
+
+  <text x="64" y="252" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="800" font-size="56" letter-spacing="-2.2" fill="#101828">Spec it right. <tspan fill="#ff5f73">Prove every change.</tspan></text>
+  <text x="66" y="294" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="500" font-size="18" fill="#344054">A free, MIT-licensed Agent Skill with DEC-xx/FR-xx traceability and evidence over claims.</text>
+
+  <g transform="translate(64 336)" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="700" font-size="13">
+    <rect x="0" y="-18" width="78" height="34" rx="17" fill="#ff5f73"/>
+    <text x="39" y="4" text-anchor="middle" fill="#ffffff">QUICK</text>
+    <rect x="90" y="-18" width="106" height="34" rx="17" fill="#ffffff" stroke="#e4e9f2"/>
+    <text x="143" y="4" text-anchor="middle" fill="#344054">STANDARD</text>
+    <rect x="208" y="-18" width="66" height="34" rx="17" fill="#ffffff" stroke="#e4e9f2"/>
+    <text x="241" y="4" text-anchor="middle" fill="#344054">FULL</text>
+    <rect x="286" y="-18" width="178" height="34" rx="17" fill="#ffffff" stroke="#e4e9f2"/>
+    <text x="375" y="4" text-anchor="middle" fill="#344054">VERIFY_SPECS.PY</text>
   </g>
-  <text x="222" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="#f7f4ec">Arc Specs</text>
-  <text x="224" y="160" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="3" fill="#e3d2ab">PLANNING · DECISIONS · TRACEABILITY · EVIDENCE</text>
-  <text x="68" y="272" font-family="Georgia, 'Times New Roman', serif" font-size="49" fill="#f7f4ec">Spec it right. <tspan fill="#e3d2ab">Prove every change.</tspan></text>
-  <text x="70" y="316" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#c7d9cc">A free, MIT-licensed Agent Skill for right-sized planning with a decision ledger.</text>
-  <g transform="translate(68 356)" font-family="Arial, Helvetica, sans-serif" font-size="16">
-    <rect x="0" y="-22" width="118" height="38" rx="19" fill="#c19a55"/>
-    <text x="59" y="3" text-anchor="middle" fill="#0a2a1f">Quick</text>
-    <rect x="132" y="-22" width="148" height="38" rx="19" fill="none" stroke="#c7d9cc" stroke-opacity="0.5"/>
-    <text x="206" y="3" text-anchor="middle" fill="#c7d9cc">Standard</text>
-    <rect x="294" y="-22" width="104" height="38" rx="19" fill="none" stroke="#c7d9cc" stroke-opacity="0.5"/>
-    <text x="346" y="3" text-anchor="middle" fill="#c7d9cc">Full</text>
-    <rect x="412" y="-22" width="188" height="38" rx="19" fill="none" stroke="#c7d9cc" stroke-opacity="0.5"/>
-    <text x="506" y="3" text-anchor="middle" fill="#c7d9cc">Evidence converge</text>
-  </g>
-  <g transform="translate(1038 62)" fill="none" stroke="#c19a55" opacity="0.85">
-    <circle cx="96" cy="96" r="92" stroke-width="2.4"/>
-    <circle cx="96" cy="96" r="80" stroke-width="1"/>
-    <text x="96" y="89" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#e3d2ab" stroke="none">Arc Specs</text>
-    <text x="96" y="116" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2" fill="#e3d2ab" stroke="none">v2.3.0 · 2026</text>
-  </g>
+
+  <rect x="1004" y="58" width="212" height="40" rx="20" fill="#ffffff" stroke="#e4e9f2"/>
+  <text x="1110" y="83" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="700" font-size="13" letter-spacing="1.2" fill="#344054">V2.3.0 · MIT · 2026</text>
+
+  <rect x="1004" y="300" width="212" height="66" rx="18" fill="#ffffff" stroke="#e4e9f2"/>
+  <text x="1022" y="328" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="13" fill="#d94862">DEC-001</text>
+  <text x="1022" y="348" font-family="'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif" font-weight="600" font-size="13" fill="#344054">Right-size process to risk</text>
 </svg>

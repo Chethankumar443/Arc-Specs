@@ -5,8 +5,8 @@
   "start_url": "/Arc-Specs/",
   "scope": "/Arc-Specs/",
   "display": "standalone",
-  "background_color": "#f7f4ec",
-  "theme_color": "#123b2c",
+  "background_color": "#f7f9ff",
+  "theme_color": "#ff5f73",
   "icons": [
     {
       "src": "icon-192.png",

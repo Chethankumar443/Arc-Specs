@@ -1,8 +1,6 @@
-// Arc Specs mark: an arch (arc) standing over a ledger dot and baseline.
-// Single filled path so every logo usage, the stamp and the generated icons
-// can render the same shape.
-export const LOGO_VIEWBOX = "0 0 24 24";
+// Icon generated with Grid Shaper at https://shaper.ui8.dev/ (7x7 grid, glyph "A"),
+// exported as SVG and used as the Arc Specs mark, logo and favicon.
+export const LOGO_VIEWBOX = "0 0 700 700";
+export const LOGO_SHIFT = "translate(0 100)";
 export const LOGO_PATH =
-  "M2.5 19A11.5 11.5 0 0 1 21.5 19H18.4A8.4 8.4 0 0 0 5.6 19Z" +
-  "M10.5 15A1.5 1.5 0 1 0 13.5 15A1.5 1.5 0 1 0 10.5 15Z" +
-  "M4 21.6H20V23.2H4Z";
+  "M400 50A50 50 0 0 0 450 100A50 50 0 0 1 500 150A50 50 0 0 0 550 200A50 50 0 0 1 600 250A50 50 0 0 1 550 300A50 50 0 0 0 500 350A50 50 0 0 1 450 400A50 50 0 0 0 400 450A50 50 0 0 1 350 500A50 50 0 0 1 300 450A50 50 0 0 0 250 400A50 50 0 0 1 200 350A50 50 0 0 0 150 300A50 50 0 0 1 100 250A50 50 0 0 1 150 200A50 50 0 0 0 200 150A50 50 0 0 1 250 100A50 50 0 0 0 300 50A50 50 0 0 1 350 0A50 50 0 0 1 400 50ZM200 250A50 50 0 0 0 250 300L450 300A50 50 0 0 0 500 250A50 50 0 0 0 450 200L250 200A50 50 0 0 0 200 250Z";

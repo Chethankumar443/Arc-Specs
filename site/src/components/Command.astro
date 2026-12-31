@@ -2,31 +2,25 @@
 interface Props {
   command: string;
   label?: string;
-  note?: string;
-  wrap?: boolean;
+  variant?: "dark" | "light";
 }
 
-const { command, label, note, wrap = true } = Astro.props;
+const { command, label, variant = "dark" } = Astro.props;
+const light = variant === "light";
 ---
 
-<div class="cmd-astro">
-  {label && <p class="cmd__label">{label}</p>}
-  <div class:list={["cmd__row", { "cmd__row--wrap": wrap }]}>
-    <pre class="cmd__code"><code>{command}</code></pre>
+<div class="cmd-item">
+  {label && <span class="cmd-label">{label}</span>}
+  <div class={light ? "command command--light" : "command"}>
+    <span class="command__prompt" aria-hidden="true">$</span>
+    <code class="command__code">{command}</code>
     <button
       type="button"
-      class="copy-btn copy-btn--dark"
+      class="copy-btn command__copy"
       data-copy={command}
-      aria-label={`Copy command: ${command}`}
+      aria-label={`Copy: ${command}`}
     >
-      <span class="copy-btn__icon" aria-hidden="true">
-        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="5.4" y="5.4" width="8" height="8" rx="1.4"></rect>
-          <path d="M10.6 5.4V4A1.4 1.4 0 0 0 9.2 2.6H4A1.4 1.4 0 0 0 2.6 4v5.2A1.4 1.4 0 0 0 4 10.6h1.4"></path>
-        </svg>
-      </span>
       <span class="copy-btn__text">Copy</span>
     </button>
   </div>
-  {note && <p class="cmd__note">{note}</p>}
 </div>
