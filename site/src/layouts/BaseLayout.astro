@@ -3,7 +3,9 @@ import "@fontsource-variable/plus-jakarta-sans/wght.css";
 import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
 import "../styles/global.css";
+import "../styles/motion.css";
 import { ClientRouter } from "astro:transitions";
+import Backdrop from "@/components/Backdrop.astro";
 import Intro from "@/components/Intro.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -43,6 +45,17 @@ const jsonLd = buildGraph({ page, title, description, path, noindex });
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       document.documentElement.classList.add("js");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+      window.setTimeout(function () {
+        if (!document.documentElement.classList.contains("motion-ready")) {
+          document.documentElement.classList.remove("motion");
+          document.querySelectorAll("[data-reveal]").forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
+      }, 3500);
     </script>
 
     <title>{title}</title>
@@ -87,8 +100,9 @@ const jsonLd = buildGraph({ page, title, description, path, noindex });
     <ClientRouter />
   </head>
 
-  <body>
+  <body data-route={page}>
     <div class="scroll-progress" aria-hidden="true"></div>
+    <Backdrop />
     <a class="skip-link" href="#main">Skip to content</a>
     <Intro />
     <Header current={current} />

@@ -1,0 +1,58 @@
+---
+import SectionHead from "@/components/SectionHead.astro";
+import { playbooks } from "@/data/site";
+import { href } from "@/lib/url";
+
+const featured = playbooks.filter((p) => p.featured);
+---
+
+<section class="section hx-guides-preview" id="guides">
+  <div class="wrap">
+    <SectionHead
+      eyebrow="08 · Reference guides"
+      title="Loaded only when the work <em>needs them.</em>"
+      lead="The main skill stays small. These guides carry the exact rules, templates and checks, and load only when a profile or mode calls for them."
+      actionHref={href("playbooks/")}
+      actionLabel={`All ${playbooks.length} guides`}
+    />
+  </div>
+
+  <div class="hx-guide-marquee" data-marquee aria-hidden="true">
+    <div class="hx-guide-marquee__track">
+      {[0, 1].map(() => (
+        <div class="hx-guide-marquee__group">
+          {playbooks.map((guide) => (
+            <span class="hx-guide-marquee__item">
+              {guide.title}
+              <i></i>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="guide-grid hx-guide-grid">
+      {featured.map((guide) => (
+        <a
+          class="guide-card hx-guide-card"
+          href={href(`playbooks/#${guide.slug}`)}
+          data-reveal
+          data-spotlight
+        >
+          <div class="guide-card__meta">
+            <span>{guide.file}</span>
+            <span class="guide-card__family">{guide.family}</span>
+          </div>
+          <h3 class="guide-card__title">{guide.title}</h3>
+          <p class="guide-card__when">{guide.when}</p>
+          <p class="guide-card__output">{guide.output}</p>
+          <span class="guide-card__file">
+            Open guide <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

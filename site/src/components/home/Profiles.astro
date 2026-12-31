@@ -1,0 +1,50 @@
+---
+import SectionHead from "@/components/SectionHead.astro";
+import { profiles } from "@/data/site";
+---
+
+<section class="section hx-profiles" id="profiles">
+  <div class="wrap">
+    <SectionHead
+      eyebrow="01 · Right-sized by default"
+      title='As much process as the risk <em>deserves.</em>'
+      lead="Start with Quick. Move to Standard only when a trigger applies or documentation is requested. Full exists for the work that must not be guessed at. A high-risk trigger is never silenced by asking for quick."
+    />
+
+    <div class="hx-profiles__stack">
+      {profiles.map((profile, i) => (
+        <article
+          class={`hx-profile hx-profile--${profile.key}`}
+          style={`--i:${i}`}
+          data-profile
+        >
+          <div class="hx-profile__card" data-profile-card>
+            <div class="hx-profile__rail">
+              <span class="hx-profile__num">0{i + 1}</span>
+              <span class="hx-profile__label">{profile.label}</span>
+              <span class="hx-profile__line" aria-hidden="true"></span>
+              <span class="hx-profile__stamp">{profile.stamp}</span>
+            </div>
+
+            <div class="hx-profile__body">
+              <div class="hx-profile__head">
+                <h3 class="hx-profile__name">{profile.name}</h3>
+                <span class="hx-profile__watermark" aria-hidden="true">{profile.name}</span>
+              </div>
+              <p class="hx-profile__when">{profile.when}</p>
+              <p class="hx-profile__output">{profile.output}</p>
+              <ul class="hx-profile__bullets">
+                {profile.bullets.map((bullet) => (
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  links: { id: string; label: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<nav class="hx-subnav" aria-label="On this page" data-subnav>
+  <div class="wrap hx-subnav__inner">
+    {links.map((link) => (
+      <a href={`#${link.id}`} data-subnav-link={link.id}>{link.label}</a>
+    ))}
+  </div>
+</nav>

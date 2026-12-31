@@ -1,0 +1,35 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  chips: string[];
+}
+
+const { eyebrow, title, lead, chips } = Astro.props;
+const hasAside = Astro.slots.has("aside");
+---
+
+<section class="hx-page-hero">
+  <span class="hx-page-hero__orb hx-page-hero__orb--a" aria-hidden="true"></span>
+  <span class="hx-page-hero__orb hx-page-hero__orb--b" aria-hidden="true"></span>
+
+  <div class:list={["wrap", "hx-page-hero__grid", { "hx-page-hero__grid--aside": hasAside }]}>
+    <div class="hx-page-hero__copy">
+      <span class="eyebrow hx-page-hero__item"><span class="eyebrow__dot"></span>{eyebrow}</span>
+      <h1 class="hx-page-hero__title hx-page-hero__item" set:html={title} />
+      <p class="hx-page-hero__lead hx-page-hero__item" set:html={lead} />
+      <div class="hx-page-hero__chips hx-page-hero__item">
+        {chips.map((chip) => (
+          <span class="info-chip">{chip}</span>
+        ))}
+      </div>
+    </div>
+
+    {hasAside && (
+      <div class="hx-page-hero__aside hx-page-hero__item">
+        <slot name="aside" />
+      </div>
+    )}
+  </div>
+</section>

@@ -1,12 +1,80 @@
 ---
-import LogoMark from "@/components/LogoMark.astro";
+import { LOGO_PATH } from "@/data/logo";
 ---
 
 <div class="intro" id="intro" hidden aria-hidden="true">
   <div class="intro__inner">
-    <LogoMark class="intro__mark" title="" />
-    <div class="intro__word"><span>ARC SPECS</span></div>
-    <p class="intro__tag">Spec it right. Prove every change.</p>
-    <div class="intro__bar"><span></span></div>
+    <svg
+      class="intro__mark"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="intro-plate" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7ba6ff"></stop>
+          <stop offset="1" stop-color="#4f7df3"></stop>
+        </linearGradient>
+      </defs>
+      <rect class="intro__plate" width="64" height="64" rx="15" fill="url(#intro-plate)"></rect>
+      <g transform="translate(1.9 1.9) scale(0.086)">
+        <g transform="translate(0 100)">
+          <path
+            class="intro__path"
+            d={LOGO_PATH}
+            pathLength="1"
+            fill="#ffffff"
+            stroke="#ffffff"
+            stroke-width="14"
+            stroke-linejoin="round"
+          ></path>
+        </g>
+      </g>
+    </svg>
+
+    <p class="intro__name">
+      <span class="intro__word"><span>Arc Specs</span></span>
+    </p>
+
+    <p class="intro__tagline">Spec it right. <em>Prove every change.</em></p>
   </div>
 </div>
+
+<script is:inline>
+  // Reveal the cover before first paint on the first visit, exactly like the
+  // Sage intro does. site.ts takes over the timing and the exit handoff.
+  (function () {
+    var w = window;
+    if (w.__arcIntroBooted) return;
+    w.__arcIntroBooted = true;
+    var intro = document.getElementById("intro");
+    if (!intro) return;
+    var reduce =
+      w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem("arc-specs-intro-seen") === "1";
+    } catch (e) {}
+    if (reduce || seen || w.location.hash) return;
+    try {
+      sessionStorage.setItem("arc-specs-intro-seen", "1");
+    } catch (e) {}
+    intro.hidden = false;
+    intro.dataset.pending = "1";
+    document.documentElement.classList.add("intro-active");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        intro.classList.add("is-playing");
+      });
+    });
+    // Safety net if the module script never runs: never trap the page behind
+    // an overlay with no exit.
+    w.setTimeout(function () {
+      if (!intro.hidden) {
+        intro.hidden = true;
+        intro.classList.remove("is-playing", "is-leaving");
+        document.documentElement.classList.remove("intro-active");
+      }
+    }, 5200);
+  })();
+</script>

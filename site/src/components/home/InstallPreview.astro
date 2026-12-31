@@ -1,0 +1,50 @@
+---
+import SectionHead from "@/components/SectionHead.astro";
+import Command from "@/components/Command.astro";
+import { quickInstall } from "@/data/site";
+import { href } from "@/lib/url";
+---
+
+<section class="section hx-install-preview" id="install-preview">
+  <div class="wrap">
+    <SectionHead
+      eyebrow="07 · Get started"
+      title="Three routes. <em>Pick one.</em>"
+      lead="Works with any host that follows the open Agent Skills format, including Claude Code, Codex, Cursor, OpenCode and Antigravity."
+    />
+
+    <div class="install-grid hx-install-grid">
+      {quickInstall.map((route, i) => (
+        <a
+          class="install-card hx-install-card"
+          href={href(`install/#${route.id}`)}
+          data-reveal
+          data-spotlight
+          style={`--i:${i}`}
+        >
+          <div class="hx-install-card__top">
+            <span class="install-card__route">Route {String.fromCharCode(65 + i)}</span>
+            <span class="hx-install-card__num">0{i + 1}</span>
+          </div>
+          <h3 class="install-card__title">{route.label}</h3>
+          <p class="install-card__body">{route.kicker}.</p>
+          <p class="hx-install-card__note">{route.note}</p>
+          <span class="install-card__go">
+            See the steps <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="hx-install-preview__cmd" data-reveal>
+      <Command
+        label="Fastest path — user scope for Claude Code"
+        command="python scripts/install.py --agent claude"
+      />
+      <p class="hx-install-preview__hint">
+        Run from your Arc Specs checkout. Use <code>py -3</code> on Windows or
+        <code>python3</code> on macOS and Linux when <code>python</code> is unavailable.
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+---
+import SectionHead from "@/components/SectionHead.astro";
+import { modeCards } from "@/data/site";
+
+const modeClasses = [
+  "mode-card--span6 mode-card--mint",
+  "mode-card--span6 mode-card--peach",
+  "mode-card--violet",
+  "mode-card--blue",
+  "mode-card--mint",
+  "mode-card--span6 mode-card--peach",
+  "mode-card--span6 mode-card--blue",
+];
+---
+
+<section class="section hx-modes" id="modes">
+  <div class="wrap">
+    <SectionHead
+      eyebrow="04 · Modes"
+      title="Seven modes. <em>Clear boundaries.</em>"
+      lead="Each mode says exactly what it writes and when it stops. Quick, Grill and Assess write nothing at all. Converge writes only what you reported as evidence."
+    />
+
+    <div class="mode-grid hx-modes__grid">
+      {modeCards.map((mode, i) => (
+        <article
+          class={`mode-card hx-mode ${modeClasses[i]}`}
+          data-reveal
+          data-spotlight
+          style={`--i:${i}`}
+        >
+          <div class="hx-mode__top">
+            <span class="hx-mode__index">0{i + 1}</span>
+            <span class="mode-card__writes">{mode.writes}</span>
+          </div>
+          <h3 class="mode-card__name">{mode.name}</h3>
+          <p class="mode-card__body">{mode.body}</p>
+          <span class="hx-mode__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

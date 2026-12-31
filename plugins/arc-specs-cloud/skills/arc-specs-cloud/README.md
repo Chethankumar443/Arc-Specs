@@ -402,7 +402,7 @@ The installer does not copy `.github/`, `.claude-plugin/`, `.agents/` or `plugin
 
 ## Development and website
 
-The website in `site/` is an Astro 7 static site with a standalone CSS design system and self-hosted Plus Jakarta Sans and DM Mono fonts via `@fontsource`, with no React or Tailwind runtime. The Arc Specs mark and favicon are generated from a Grid Shaper glyph at https://shaper.ui8.dev/. It builds to `docs/` and is served by GitHub Pages at https://chethankumar443.github.io/Arc-Specs/.
+The website in `site/` is an Astro 7 static site with a standalone CSS design system, self-hosted Plus Jakarta Sans and DM Mono fonts via `@fontsource`, and a GSAP 3 motion layer (ScrollTrigger, SplitText, Flip and DrawSVGPlugin) with reduced-motion and no-JavaScript fallbacks. There is no React or Tailwind runtime. The Arc Specs mark and favicon are generated from a Grid Shaper glyph at https://shaper.ui8.dev/. It builds to `docs/` and is served by GitHub Pages at https://chethankumar443.github.io/Arc-Specs/.
 
 Node.js is only needed to build the website, not to use the skill.
 

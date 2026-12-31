@@ -1,0 +1,172 @@
+---
+import LogoMark from "@/components/LogoMark.astro";
+import { site, ledgerRows } from "@/data/site";
+import { href } from "@/lib/url";
+
+const proof = ["Plain Markdown", "No API keys", "Python stdlib only", "MIT licensed"];
+
+const ticker = [
+  "Right-sized planning",
+  "Decision ledger",
+  "Explicit assumptions",
+  "DEC ↔ FR traceability",
+  "Evidence over claims",
+  "No boilerplate",
+  "Plain Markdown",
+  "MIT licensed",
+];
+
+const tagClass = (tone: string) =>
+  ({
+    locked: "mock-tag",
+    watch: "mock-tag mock-tag--amber",
+    linked: "mock-tag mock-tag--blue",
+    pass: "mock-tag mock-tag--mint",
+  })[tone] ?? "mock-tag";
+---
+
+<section class="hx-hero" id="top" data-hero>
+  <div class="hx-hero__stage" aria-hidden="true">
+    <span class="hx-hero__spot hx-hero__spot--a"></span>
+    <span class="hx-hero__spot hx-hero__spot--b"></span>
+    <span class="hx-hero__spot hx-hero__spot--c"></span>
+    <span class="hx-hero__gridlines"></span>
+  </div>
+
+  <div class="wrap hx-hero__center">
+    <span class="hx-hero__badge">
+      <LogoMark class="hx-hero__badge-mark" title="" />
+      <span class="hx-hero__badge-text">
+        <strong>Arc Specs</strong>
+        <span class="hx-hero__badge-sep" aria-hidden="true"></span>
+        Agent Skill · v{site.version} · MIT
+      </span>
+    </span>
+
+    <h1 class="hx-hero__title">
+      <span class="hx-split-line">
+        <span class="hx-split-word">Spec</span>
+        <span class="hx-split-word">it</span>
+        <span class="hx-split-word">right.</span>
+      </span>
+      <span class="hx-split-line">
+        <span class="hx-split-word gradient-text">Prove</span>
+        <span class="hx-split-word gradient-text">every</span>
+        <span class="hx-split-word gradient-text">change.</span>
+      </span>
+    </h1>
+
+    <p class="hx-hero__lead">
+      A free, open-source Agent Skill for right-sized planning. Small changes
+      stay in chat with <strong>no documents</strong>. Bigger work gets a
+      decision ledger, explicit assumptions, traceable requirements and a
+      deterministic validator while <strong>you stay in charge of the terminal</strong>.
+    </p>
+
+    <div class="hx-hero__actions">
+      <a class="btn btn--magnetic" href={href("install/")}>
+        Install the skill <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--soft btn--magnetic" href={href("playbooks/")}>
+        Read the reference guides
+      </a>
+      <a class="hx-hero__repo" href={site.repo} rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+
+    <div class="hx-hero__proof">
+      {proof.map((item) => (
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          {item}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="wrap hx-hero__showcase">
+    <div class="hx-hero__visual" data-hero-visual>
+      <div class="hx-hero__halo" aria-hidden="true"></div>
+
+      <div class="hx-float hx-float--left" data-float>
+        <span class="icon-chip icon-chip--sm icon-chip--blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </span>
+        <span>
+          <span class="hx-float__title">Explicit assumptions</span>
+          <span class="hx-float__sub">AS-001 · revisit trigger set</span>
+        </span>
+      </div>
+
+      <div class="hx-window" data-tilt>
+        <div class="mock-window">
+          <div class="mock-window__bar">
+            <div class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="mock-window__file">docs/DECISIONS.md</span>
+            <span class="mock-window__status">Traceable</span>
+          </div>
+
+          <div class="mock-window__body">
+            <div class="mock-side" aria-hidden="true">
+              <span class="mock-side__label">Project docs</span>
+              <span class="mock-file" data-hero-file>SKILL.md</span>
+              <span class="mock-file is-active" data-hero-file>DECISIONS.md</span>
+              <span class="mock-file" data-hero-file>SPEC.md</span>
+              <span class="mock-file" data-hero-file>PLAN.md</span>
+              <span class="mock-file" data-hero-file>EVIDENCE.md</span>
+            </div>
+
+            <div class="mock-main">
+              <div class="mock-main__head">
+                <span class="mock-main__title">Decision ledger</span>
+                <span class="mock-main__meta">Standard · v{site.version}</span>
+              </div>
+
+              <div class="mock-rows">
+                {ledgerRows.map((row) => (
+                  <div class="mock-row" data-hero-row>
+                    <span class="mock-row__id">{row.id}</span>
+                    <span class="mock-row__text">{row.text}</span>
+                    <span class={tagClass(row.tone)}>{row.link}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div class="mock-main__foot">
+                <span>Every row links both ways</span>
+                <span>No TBD · no dangling IDs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hx-float hx-float--right" data-float>
+        <span class="icon-chip icon-chip--sm icon-chip--mint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        <span>
+          <span class="hx-float__title">Validator: exit 0</span>
+          <span class="hx-float__sub">Structurally traceable (user-reported)</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hx-marquee" data-marquee aria-hidden="true">
+    <div class="hx-marquee__track">
+      {[0, 1].map(() => (
+        <div class="hx-marquee__group">
+          {ticker.map((item) => (
+            <span class="hx-marquee__item">
+              <i></i>
+              {item}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

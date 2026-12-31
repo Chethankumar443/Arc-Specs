@@ -1,0 +1,88 @@
+---
+import SectionHead from "@/components/SectionHead.astro";
+---
+
+<section class="section hx-moves" id="how">
+  <div class="wrap">
+    <SectionHead
+      eyebrow="03 · How it feels"
+      title="From prompt to proof in <em>three moves.</em>"
+      lead="No ceremony for small work. When the task deserves a paper trail, the skill writes only the documents the chosen profile needs and shows you exactly what to run."
+    />
+
+    <div class="hx-moves__grid-wrap">
+      <svg class="hx-moves__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 40 10 H 960" fill="none" stroke="url(#movesLine)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" />
+        <defs>
+          <linearGradient id="movesLine" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff8a5c" />
+            <stop offset="0.5" stop-color="#4f7df3" />
+            <stop offset="1" stop-color="#7c6bff" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="steps hx-moves__grid">
+        <article class="step step--coral" data-reveal data-mini="chat">
+          <div class="step__visual">
+            <span class="step__num">Move 01</span>
+            <div class="mini mini--chat">
+              <p class="mini__bubble mini__bubble--user" data-bubble>
+                Plan user invitations with traceable requirements.
+              </p>
+              <p class="mini__bubble mini__bubble--agent" data-bubble>
+                <strong>Standard profile.</strong> One batch of blocking questions,
+                then I will write the core docs.
+              </p>
+            </div>
+          </div>
+          <div class="step__body">
+            <h3 class="step__title">Describe the work</h3>
+            <p>
+              Ask in plain language. The skill reads the repository, picks Quick,
+              Standard or Full, and asks only genuine blocking questions in one batch.
+            </p>
+          </div>
+        </article>
+
+        <article class="step step--blue" data-reveal data-mini="checks">
+          <div class="step__visual">
+            <span class="step__num">Move 02</span>
+            <div class="mini mini--checks">
+              <span class="mini__check" data-check>docs/SPEC.md</span>
+              <span class="mini__check" data-check>docs/PLAN.md</span>
+              <span class="mini__check" data-check>docs/DECISIONS.md</span>
+              <span class="mini__check" data-check>AGENTS.md routing</span>
+              <span class="mini__exit" data-check>No TBD stubs</span>
+            </div>
+          </div>
+          <div class="step__body">
+            <h3 class="step__title">Review the smallest useful plan</h3>
+            <p>
+              Decisions link both ways to requirements. Assumptions carry a revisit
+              trigger. Alternatives and risks are recorded before any code is written.
+            </p>
+          </div>
+        </article>
+
+        <article class="step step--violet" data-reveal data-mini="terminal">
+          <div class="step__visual">
+            <span class="step__num">Move 03</span>
+            <div class="mini mini--terminal">
+              <div data-term-line><span class="mini__prompt">$</span> python scripts/verify_specs.py --profile standard</div>
+              <div class="mini__ok" data-term-line>✓ exit 0 — structurally traceable</div>
+              <div data-term-line><span class="mini__prompt">$</span> # report your test output to Converge</div>
+            </div>
+          </div>
+          <div class="step__body">
+            <h3 class="step__title">Run it, then prove it</h3>
+            <p>
+              You run the validator and your build commands. Converge records only
+              the output you report, so nothing becomes Done without evidence.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

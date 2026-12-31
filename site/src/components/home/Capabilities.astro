@@ -1,0 +1,44 @@
+---
+import SectionHead from "@/components/SectionHead.astro";
+import { capabilities } from "@/data/site";
+
+const capIcons = [
+  "M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5",
+  "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z",
+  "M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z",
+  "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  "M10 13a5 5 0 0 0 7.5.5l2-2A5 5 0 0 0 12.5 4.5l-1 1M14 11a5 5 0 0 0-7.5-.5l-2 2A5 5 0 0 0 11.5 19.5l1-1",
+  "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10ZM9 12l2 2 4-4",
+  "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z",
+  "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 4 0M9 12h6M9 16h4",
+  "M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 9a9 9 0 0 1-9 9",
+];
+
+const chipTones = ["", "icon-chip--blue", "icon-chip--violet", "icon-chip--mint", "icon-chip--amber"];
+---
+
+<section class="section hx-capabilities" id="capabilities">
+  <div class="wrap">
+    <SectionHead
+      eyebrow="06 · What is inside"
+      title="What the skill <em>actually does.</em>"
+      lead="Nine behaviours, each backed by a reference guide or script you can inspect. No hidden service, no account, no telemetry."
+    />
+
+    <div class="cap-grid hx-cap-grid">
+      {capabilities.map((cap, i) => (
+        <article class="cap-card hx-cap" data-reveal data-spotlight>
+          <div class="cap-card__top">
+            <span class={`icon-chip icon-chip--sm ${chipTones[i % chipTones.length]}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={capIcons[i]} /></svg>
+            </span>
+            <span class="cap-card__num">{String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <h3 class="cap-card__title">{cap.title}</h3>
+          <p class="cap-card__body">{cap.body}</p>
+          <span class="cap-card__file">{cap.files}</span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

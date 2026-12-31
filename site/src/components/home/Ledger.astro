@@ -1,0 +1,161 @@
+---
+---
+
+<section class="section hx-ledger" id="ledger">
+  <div class="wrap hx-ledger__grid">
+    <div class="hx-ledger__copy" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot"></span>05 · Traceability</span>
+      <h2 class="section-title">A decision ledger, <em>not a diary.</em></h2>
+      <p class="section-lead">
+        docs/DECISIONS.md records decisions, assumptions, scope or contract
+        changes, gates and verdicts. Nothing else. Decisions link both ways to
+        requirements, and reversals add a new row instead of rewriting history.
+      </p>
+
+      <div class="ledger-points">
+        <div class="ledger-point" data-spotlight>
+          <span class="icon-chip icon-chip--blue ledger-point__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          </span>
+          <div>
+            <div class="ledger-point__t">Explicit assumptions</div>
+            <p class="ledger-point__d">
+              Every material unknown is an AS-xx row with kind, resolution or
+              revisit trigger. Nothing material is guessed silently.
+            </p>
+          </div>
+        </div>
+
+        <div class="ledger-point" data-spotlight>
+          <span class="icon-chip icon-chip--violet ledger-point__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2A5 5 0 0 0 12.5 4.5l-1 1M14 11a5 5 0 0 0-7.5-.5l-2 2A5 5 0 0 0 11.5 19.5l1-1"/></svg>
+          </span>
+          <div>
+            <div class="ledger-point__t">Linked both ways</div>
+            <p class="ledger-point__d">
+              Every requirement points to a decision and every locked decision
+              points back. Tasks and test mappings close the loop.
+            </p>
+          </div>
+        </div>
+
+        <div class="ledger-point" data-spotlight>
+          <span class="icon-chip icon-chip--mint ledger-point__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <div>
+            <div class="ledger-point__t">Evidence over claims</div>
+            <p class="ledger-point__d">
+              EVIDENCE.md is built only from your command output. Code
+              observations stay separate from test results, and Done requires
+              passing evidence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hx-ledger__stage" data-ledger data-reveal>
+      <div class="hx-ledger__glow" aria-hidden="true"></div>
+
+      <div class="ledger-sheet hx-ledger-card">
+        <div class="ledger-sheet__head">
+          <span class="ledger-sheet__title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            docs/DECISIONS.md
+          </span>
+          <span class="ledger-sheet__badge">locked</span>
+        </div>
+
+        <div class="hx-ledger-stats">
+          <div class="hx-ledger-stat">
+            <div class="hx-ledger-stat__row">
+              <span>DEC ↔ FR links</span>
+              <strong>Both ways</strong>
+            </div>
+            <span class="hx-ledger-stat__bar"><i data-ledger-bar></i></span>
+          </div>
+          <div class="hx-ledger-stat">
+            <div class="hx-ledger-stat__row">
+              <span>Task &amp; test coverage</span>
+              <strong>Every requirement</strong>
+            </div>
+            <span class="hx-ledger-stat__bar"><i data-ledger-bar></i></span>
+          </div>
+          <div class="hx-ledger-stat">
+            <div class="hx-ledger-stat__row">
+              <span>Evidence</span>
+              <strong>User-reported</strong>
+            </div>
+            <span class="hx-ledger-stat__bar"><i data-ledger-bar></i></span>
+          </div>
+        </div>
+
+        <div class="hx-raw" data-ledger-row>
+          <span class="hx-raw__tag">Raw request</span>
+          <p class="hx-raw__text">
+            Plan user invitations with a decision ledger and traceable requirements.
+          </p>
+        </div>
+
+        <div class="hx-ledger-rows">
+          <svg class="hx-ledger-rail" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M10 2 L10 98" fill="none" stroke="url(#ledgerRail)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            <defs>
+              <linearGradient id="ledgerRail" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4f7df3" />
+                <stop offset="0.55" stop-color="#7c6bff" />
+                <stop offset="1" stop-color="#1fae8b" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="hx-ledger-row" data-ledger-row>
+            <span class="hx-ledger-row__node"></span>
+            <span class="hx-ledger-row__id">DEC-001</span>
+            <span class="hx-ledger-row__text">
+              One invitation token, 72-hour expiry, single use.
+              Links <code>FR-001</code>, <code>NFR-002</code>.
+            </span>
+            <span class="mock-tag mock-tag--blue">FR-001</span>
+          </div>
+
+          <div class="hx-ledger-row" data-ledger-row>
+            <span class="hx-ledger-row__node"></span>
+            <span class="hx-ledger-row__id">AS-001</span>
+            <span class="hx-ledger-row__text">
+              Email delivery is reused from the existing provider.
+              Revisit if a new provider is needed.
+            </span>
+            <span class="mock-tag mock-tag--amber">revisit</span>
+          </div>
+
+          <div class="hx-ledger-row" data-ledger-row>
+            <span class="hx-ledger-row__node"></span>
+            <span class="hx-ledger-row__id">DEC-002</span>
+            <span class="hx-ledger-row__text">
+              Supersedes DEC-001: expiry shortened to 24 hours.
+              Links <code>FR-001</code>, <code>NFR-002</code>.
+            </span>
+            <span class="mock-tag mock-tag--blue">FR-001</span>
+          </div>
+
+          <div class="hx-ledger-row" data-ledger-row>
+            <span class="hx-ledger-row__node hx-ledger-row__node--mint"></span>
+            <span class="hx-ledger-row__id">EV-001</span>
+            <span class="hx-ledger-row__text">
+              <code>python scripts/verify_specs.py --profile standard</code> → exit 0.
+              Reported by user. Result: Pass.
+            </span>
+            <span class="mock-tag mock-tag--mint">Pass</span>
+          </div>
+        </div>
+
+        <div class="ledger-sheet__foot">
+          <span>No TBD stubs · no dangling IDs</span>
+          <strong>Exit 0</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

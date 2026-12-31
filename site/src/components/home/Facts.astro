@@ -1,0 +1,37 @@
+---
+import { factsStrip } from "@/data/site";
+
+const icons = [
+  "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6",
+  "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z",
+  "M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5",
+  "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10ZM9 12l2 2 4-4",
+];
+
+const tones = ["coral", "blue", "violet", "mint"];
+---
+
+<section class="hx-facts" aria-label="Arc Specs at a glance">
+  <div class="wrap">
+    <div class="hx-facts__grid">
+      {factsStrip.map((fact, i) => (
+        <article class={`hx-fact hx-fact--${tones[i]}`} data-reveal>
+          <div class="hx-fact__top">
+            <span class={`icon-chip icon-chip--sm icon-chip--${tones[i] === "coral" ? "plain" : tones[i]}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg>
+            </span>
+            <span class="hx-fact__index">0{i + 1}</span>
+          </div>
+          <span
+            class="hx-fact__value"
+            {...( /^\d+$/.test(fact.value) ? { "data-count": fact.value } : {})}
+          >
+            {fact.value}
+          </span>
+          <span class="hx-fact__label">{fact.label}</span>
+          <span class="hx-fact__note">{fact.note}</span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

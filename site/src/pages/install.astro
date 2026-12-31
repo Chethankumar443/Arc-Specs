@@ -1,6 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Command from "@/components/Command.astro";
+import PageHero from "@/components/PageHero.astro";
+import SubNav from "@/components/SubNav.astro";
+import SectionHead from "@/components/SectionHead.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import CtaCard from "@/components/CtaCard.astro";
 import {
   site,
   quickInstall,
@@ -45,6 +50,17 @@ const brownfieldSteps = [
   "Append decisions to docs/DECISIONS.md; mark reversals with Supersedes DEC-xx instead of editing old rows.",
   "Keep docs/EVIDENCE.md append-only.",
 ];
+
+const subLinks = [
+  { id: "routes", label: "Routes" },
+  { id: "update", label: "Update" },
+  { id: "hosts", label: "Host paths" },
+  { id: "validator", label: "Validator" },
+  { id: "prompts", label: "Prompts" },
+  { id: "config", label: "Config" },
+  { id: "layout", label: "Repo layout" },
+  { id: "faq", label: "FAQ" },
+];
 ---
 
 <BaseLayout
@@ -54,40 +70,42 @@ const brownfieldSteps = [
   description={site.meta.install.description}
   path="install/"
 >
-  <section class="page-hero">
-    <div class="wrap page-hero__inner">
-      <span class="eyebrow">Install &amp; update</span>
-      <h1 class="page-hero__title">Install it. <em>Keep it yours.</em></h1>
-      <p class="page-hero__lead">
-        Arc Specs is plain Markdown plus optional standard-library Python
-        tooling. Pick one route per agent: the Python installer, the Claude Code
-        plugin marketplace, or a manual copy. Updating or removing it never
-        touches your project documents.
-      </p>
-      <div class="page-hero__chips">
-        <span class="info-chip">Works with any Agent Skills host</span>
-        <span class="info-chip">Python 3.10+ optional</span>
-        <span class="info-chip">No automatic installs</span>
+  <PageHero
+    eyebrow="Install & update"
+    title='Install it. <em>Keep it yours.</em>'
+    lead="Arc Specs is plain Markdown plus optional standard-library Python tooling. Pick one route per agent: the Python installer, the Claude Code plugin marketplace, or a manual copy. Updating or removing it never touches your project documents."
+    chips={["Works with any Agent Skills host", "Python 3.10+ optional", "No automatic installs"]}
+  >
+    <aside slot="aside" class="hx-page-card" aria-label="Quick install preview">
+      <div class="hx-page-card__bar">
+        <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>quick install</span>
       </div>
-    </div>
-  </section>
+      <div class="hx-page-card__body">
+        <span class="hx-page-card__label">Route A · Claude Code</span>
+        <Command command="python scripts/install.py --agent claude" />
+        <div class="hx-page-card__routes">
+          {quickInstall.map((route, i) => (
+            <a href={`#${route.id}`} data-route-jump={route.id}>
+              <span>Route {String.fromCharCode(65 + i)}</span>
+              <strong>{route.label}</strong>
+            </a>
+          ))}
+        </div>
+      </div>
+    </aside>
+  </PageHero>
+
+  <SubNav links={subLinks} />
 
   <!-- ══════════ ROUTES ══════════ -->
-  <section class="section" id="routes">
+  <section class="section hx-section" id="routes">
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
-        <div class="section-head__text">
-          <span class="eyebrow">Route A · B · C</span>
-          <h2 class="section-title">Choose your install route.</h2>
-        </div>
-        <p class="section-lead">
-          Use exactly one route per agent. If you install a standalone skill and
-          the plugin in the same agent, they load under different names and
-          nothing breaks — but you only need one. Clone the repository if you
-          want the installer or validator:
-          <code>git clone https://github.com/Chethankumar443/Arc-Specs.git</code>.
-        </p>
-      </div>
+      <SectionHead
+        eyebrow="Route A · B · C"
+        title="Choose your <em>install route.</em>"
+        lead={`Use exactly one route per agent. If you install a standalone skill and the plugin in the same agent, they load under different names and nothing breaks — but you only need one. Clone the repository if you want the installer or validator: <code>git clone https://github.com/Chethankumar443/Arc-Specs.git</code>.`}
+      />
 
       <div class="tabs" role="tablist" aria-label="Install routes" data-tabs data-reveal>
         {quickInstall.map((route, i) => (
@@ -114,8 +132,11 @@ const brownfieldSteps = [
           hidden={i !== 0}
         >
           <span id={route.id} class="mono" aria-hidden="true"></span>
-          <div class="route-card">
-            <span class="route-card__kicker">{route.kicker}</span>
+          <div class="route-card hx-route-card" data-spotlight>
+            <div class="hx-route-card__head">
+              <span class="route-card__kicker">{route.kicker}</span>
+              <span class="hx-route-card__num">0{i + 1}</span>
+            </div>
             <h3 class="route-card__title">{route.label}</h3>
             <div class="cmd-stack">
               {route.lines.map((line) => (
@@ -135,7 +156,7 @@ const brownfieldSteps = [
                   not an existing Arc Specs install. Updating requires
                   <code>--force</code>; <code>--dry-run</code> writes nothing.
                 </p>
-                <div class="cmd-stack" style="margin-top: 18px">
+                <div class="cmd-stack hx-route-card__extra">
                   <Command
                     variant="light"
                     label="Optional pre-commit hook in a Git repository"
@@ -151,7 +172,7 @@ const brownfieldSteps = [
             )}
 
             {route.id === "plugin" && (
-              <div class="table-wrap" style="margin-top: 22px">
+              <div class="table-wrap hx-route-card__table">
                 <table class="host-table">
                   <thead>
                     <tr>
@@ -179,62 +200,67 @@ const brownfieldSteps = [
   </section>
 
   <!-- ══════════ UPDATE & REMOVE ══════════ -->
-  <section class="section" style="padding-top: 0" id="update">
+  <section class="section hx-section" id="update">
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
-        <div class="section-head__text">
-          <span class="eyebrow">Lifecycle</span>
-          <h2 class="section-title">Update and remove.</h2>
-        </div>
-        <p class="section-lead">
-          Reinstalling replaces only the installed skill files. Your
-          <code>docs/SPEC.md</code>, <code>docs/PLAN.md</code>,
-          <code>docs/DECISIONS.md</code> and <code>docs/EVIDENCE.md</code> live in
-          your project and stay untouched.
-        </p>
-      </div>
+      <SectionHead
+        eyebrow="Lifecycle"
+        title="Update and <em>remove.</em>"
+        lead="Reinstalling replaces only the installed skill files. Your <code>docs/SPEC.md</code>, <code>docs/PLAN.md</code>, <code>docs/DECISIONS.md</code> and <code>docs/EVIDENCE.md</code> live in your project and stay untouched."
+      />
 
-      <div class="two-col">
-        <article class="panel" data-reveal>
-          <h3 class="panel__title">Python installer</h3>
+      <div class="two-col hx-panel-grid">
+        <article class="panel hx-panel" data-reveal data-spotlight>
+          <div class="hx-panel__top">
+            <h3 class="panel__title">Python installer</h3>
+            <span class="hx-panel__index">01</span>
+          </div>
           <p class="panel__text">
             Rerun with the same destination flag plus <code>--force</code> to
             update. Files removed upstream are removed from the install. Delete
             the installed folder to remove it.
           </p>
-          <div class="cmd-stack" style="margin-top: 16px">
+          <div class="cmd-stack hx-panel__cmd">
             <Command variant="light" label="Update" command="python scripts/install.py --agent claude --force" />
           </div>
         </article>
 
-        <article class="panel" data-reveal style="--delay: 80ms">
-          <h3 class="panel__title">Claude Code plugin</h3>
+        <article class="panel hx-panel" data-reveal data-spotlight>
+          <div class="hx-panel__top">
+            <h3 class="panel__title">Claude Code plugin</h3>
+            <span class="hx-panel__index">02</span>
+          </div>
           <p class="panel__text">
             Update, refresh the catalog or uninstall from the plugin commands.
             Inside a session use the matching <code>/plugin</code> actions.
           </p>
-          <div class="cmd-stack" style="margin-top: 16px">
+          <div class="cmd-stack hx-panel__cmd">
             <Command variant="light" label="Update" command="claude plugin update arc-specs@arc-specs" />
             <Command variant="light" label="Refresh catalog" command="claude plugin marketplace update arc-specs" />
             <Command variant="light" label="Uninstall" command="claude plugin uninstall arc-specs@arc-specs" />
           </div>
         </article>
 
-        <article class="panel" data-reveal>
-          <h3 class="panel__title">Manual copy</h3>
+        <article class="panel hx-panel" data-reveal data-spotlight>
+          <div class="hx-panel__top">
+            <h3 class="panel__title">Manual copy</h3>
+            <span class="hx-panel__index">03</span>
+          </div>
           <p class="panel__text">
             Run <code>git pull</code> in your checkout and copy the package root
             over the old folder. To remove it, delete the installed folder.
             Confirm <code>SKILL.md</code> is at the root and its frontmatter
             name is <code>arc-specs</code>.
           </p>
-          <div class="cmd-stack" style="margin-top: 16px">
+          <div class="cmd-stack hx-panel__cmd">
             <Command variant="light" label="Update the checkout" command="git pull" />
           </div>
         </article>
 
-        <article class="panel panel--tint" data-reveal style="--delay: 80ms">
-          <h3 class="panel__title">Using the skill</h3>
+        <article class="panel panel--tint hx-panel" data-reveal data-spotlight>
+          <div class="hx-panel__top">
+            <h3 class="panel__title">Using the skill</h3>
+            <span class="hx-panel__index">04</span>
+          </div>
           <p class="panel__text">
             Start a session in your project and describe the task in plain
             language, or invoke <code>/arc-specs</code> for a standalone install.
@@ -248,24 +274,16 @@ const brownfieldSteps = [
   </section>
 
   <!-- ══════════ HOST PATHS ══════════ -->
-  <section class="section" style="padding-top: 0" id="hosts">
+  <section class="section hx-section" id="hosts">
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
-        <div class="section-head__text">
-          <span class="eyebrow">Manual copy</span>
-          <h2 class="section-title">Where each host looks.</h2>
-        </div>
-        <p class="section-lead">
-          Copy the package root: <code>SKILL.md</code>, <code>README.md</code>,
-          <code>LICENSE</code>, <code>references/</code>, <code>scripts/</code>,
-          <code>tests/</code>, <code>evals/</code> and <code>hooks/</code>. One
-          copy in <code>.agents/skills/arc-specs/</code> works for Antigravity,
-          OpenCode, Codex, Cursor and most Agent Skills hosts.
-        </p>
-      </div>
+      <SectionHead
+        eyebrow="Manual copy"
+        title="Where each host <em>looks.</em>"
+        lead="Copy the package root: <code>SKILL.md</code>, <code>README.md</code>, <code>LICENSE</code>, <code>references/</code>, <code>scripts/</code>, <code>tests/</code>, <code>evals/</code> and <code>hooks/</code>. One copy in <code>.agents/skills/arc-specs/</code> works for Antigravity, OpenCode, Codex, Cursor and most Agent Skills hosts."
+      />
 
-      <div class="table-wrap" data-reveal>
-        <table class="host-table">
+      <div class="table-wrap hx-table-wrap" data-reveal>
+        <table class="host-table hx-table">
           <thead>
             <tr>
               <th>Agent</th>
@@ -275,7 +293,7 @@ const brownfieldSteps = [
           </thead>
           <tbody>
             {hostPaths.map((row) => (
-              <tr>
+              <tr data-table-row>
                 <td>{row.host}</td>
                 <td><code>{row.project}</code></td>
                 <td><code>{row.global}</code></td>
@@ -288,84 +306,86 @@ const brownfieldSteps = [
   </section>
 
   <!-- ══════════ VALIDATOR ══════════ -->
-  <section class="section stages-band" id="validator">
+  <section class="section hx-validator" id="validator">
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
-        <div class="section-head__text">
-          <span class="eyebrow">Deterministic check</span>
-          <h2 class="section-title">Run the validator <em>yourself.</em></h2>
+      <div class="hx-band" data-reveal>
+        <span class="hx-band__grid" aria-hidden="true"></span>
+        <div class="hx-band__head">
+          <div class="hx-band__copy">
+            <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>Deterministic check</span>
+            <h2 class="section-title section-title--light">Run the validator <em>yourself.</em></h2>
+            <p class="section-lead section-lead--light">
+              Requires Python 3.10+ and uses only the standard library. Exit
+              <code>0</code> means the documents are structurally traceable. Exit
+              <code>1</code> prints a rule ID, file, line, problem and suggested
+              action. Exit <code>2</code> means invalid usage or project root.
+            </p>
+          </div>
+          <div class="hx-band__stat">
+            <span class="hx-band__stat-value" data-count={String(validatorChecks.length)}>{validatorChecks.length}</span>
+            <span class="hx-band__stat-label">structural checks</span>
+          </div>
         </div>
-        <p class="section-lead">
-          Requires Python 3.10+ and uses only the standard library. Exit
-          <code>0</code> means the documents are structurally traceable. Exit
-          <code>1</code> prints a rule ID, file, line, problem and suggested
-          action. Exit <code>2</code> means invalid usage or project root.
-        </p>
-      </div>
 
-      <div class="two-col">
-        <div class="stack" data-reveal>
-          <div class="panel">
-            <h3 class="panel__title">Common commands</h3>
-            <div class="cmd-stack">
-              <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile standard" />
-              <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile standard --evidence" />
-              <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile full --ui --deploy" />
-              <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile full --ui --deploy --evidence" />
+        <div class="hx-validator__grid">
+          <div class="stack">
+            <div class="hx-dark-panel" data-spotlight>
+              <h3 class="hx-dark-panel__title">Common commands</h3>
+              <div class="cmd-stack">
+                <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile standard" />
+                <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile standard --evidence" />
+                <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile full --ui --deploy" />
+                <Command variant="light" command="python scripts/verify_specs.py --root <project-root> --profile full --ui --deploy --evidence" />
+              </div>
+              <p class="hx-dark-panel__text">
+                Use only applicable flags: <code>--evidence</code> when
+                <code>docs/EVIDENCE.md</code> exists, <code>--ui</code> for
+                <code>NAVIGATION.md</code> and <code>--deploy</code> for
+                <code>DEPLOYMENT.md</code>.
+              </p>
             </div>
-            <p class="panel__text" style="margin-top: 16px">
-              Use only applicable flags: <code>--evidence</code> when
-              <code>docs/EVIDENCE.md</code> exists, <code>--ui</code> for
-              <code>NAVIGATION.md</code> and <code>--deploy</code> for
-              <code>DEPLOYMENT.md</code>.
-            </p>
+
+            <div class="hx-dark-panel" data-spotlight>
+              <h3 class="hx-dark-panel__title">What it does not verify</h3>
+              <p class="hx-dark-panel__text">
+                Whether the architecture, requirements or decisions are correct;
+                whether requirements are complete or alternatives are the best
+                ones; whether referenced test files exist or pass; whether
+                deployment steps work; or full Mermaid rendering.
+              </p>
+              <p class="hx-dark-panel__text">
+                Exit 0 means structurally traceable, not that the plan is good or
+                the build is done. Converge mode and user-reported evidence cover
+                the delivery gap.
+              </p>
+            </div>
           </div>
 
-          <div class="panel">
-            <h3 class="panel__title">What it does not verify</h3>
-            <p class="panel__text">
-              Whether the architecture, requirements or decisions are correct;
-              whether requirements are complete or alternatives are the best
-              ones; whether referenced test files exist or pass; whether
-              deployment steps work; or full Mermaid rendering.
-            </p>
-            <p class="panel__text">
-              Exit 0 means structurally traceable, not that the plan is good or
-              the build is done. Converge mode and user-reported evidence cover
-              the delivery gap.
-            </p>
+          <div class="hx-dark-panel hx-validator__checks" data-spotlight>
+            <h3 class="hx-dark-panel__title">What it verifies</h3>
+            <ul class="check-list hx-check-list">
+              {validatorChecks.map((check) => (
+                <li data-check-item>{check}</li>
+              ))}
+            </ul>
           </div>
-        </div>
-
-        <div class="panel" data-reveal style="--delay: 100ms">
-          <h3 class="panel__title">What it verifies</h3>
-          <ul class="check-list">
-            {validatorChecks.map((check) => (
-              <li>{check}</li>
-            ))}
-          </ul>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ══════════ PROMPTS ══════════ -->
-  <section class="section" id="prompts">
+  <section class="section hx-section" id="prompts">
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
-        <div class="section-head__text">
-          <span class="eyebrow">Everyday use</span>
-          <h2 class="section-title">Things you can ask for.</h2>
-        </div>
-        <p class="section-lead">
-          Describe the job in plain language. The skill routes the request,
-          picks a profile and asks only genuine blocking questions.
-        </p>
-      </div>
+      <SectionHead
+        eyebrow="Everyday use"
+        title="Things you can <em>ask for.</em>"
+        lead="Describe the job in plain language. The skill routes the request, picks a profile and asks only genuine blocking questions."
+      />
 
-      <div class="prompt-grid" data-reveal>
+      <div class="prompt-grid hx-prompt-grid" data-reveal>
         {usagePrompts.map((item) => (
-          <article class="prompt-card">
+          <article class="prompt-card hx-prompt-card" data-spotlight>
             <span class="prompt-card__job">{item.job}</span>
             <p class="prompt-card__text">“{item.prompt}”</p>
           </article>
@@ -375,17 +395,20 @@ const brownfieldSteps = [
   </section>
 
   <!-- ══════════ PROJECT CONFIG + BROWNFIELD ══════════ -->
-  <section class="section" style="padding-top: 0" id="config">
-    <div class="wrap two-col">
-      <article class="panel" data-reveal>
-        <h3 class="panel__title">Optional project config</h3>
+  <section class="section hx-section" id="config">
+    <div class="wrap two-col hx-panel-grid">
+      <article class="panel hx-panel" data-reveal data-spotlight>
+        <div class="hx-panel__top">
+          <h3 class="panel__title">Optional project config</h3>
+          <span class="hx-panel__index">05</span>
+        </div>
         <p class="panel__text">
           Place <code>.arc-specs.json</code> at the project root. It never
           replaces built-in docs and never installs anything. Unknown keys,
           duplicate paths, invalid JSON, path traversal and drive-qualified
           paths fail with <code>CONFIG-INVALID</code>.
         </p>
-        <div style="margin-top: 16px">
+        <div class="hx-panel__cmd">
           <Command
             variant="light"
             label="Example .arc-specs.json"
@@ -403,16 +426,19 @@ const brownfieldSteps = [
         </div>
       </article>
 
-      <article class="panel" data-reveal style="--delay: 80ms">
-        <h3 class="panel__title">Brownfield projects</h3>
+      <article class="panel hx-panel" data-reveal data-spotlight>
+        <div class="hx-panel__top">
+          <h3 class="panel__title">Brownfield projects</h3>
+          <span class="hx-panel__index">06</span>
+        </div>
         <p class="panel__text">
           Arc Specs uses living specs plus optional plan archives, not
           per-change delta folders.
         </p>
-        <ol style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+        <ol class="hx-steps">
           {brownfieldSteps.map((step, i) => (
-            <li style="display: grid; grid-template-columns: auto 1fr; gap: 12px; font-size: 14px; line-height: 1.6; color: var(--ink-3)">
-              <span class="mono" style="color: var(--coral-deep); font-weight: 500">0{i + 1}</span>
+            <li>
+              <span class="hx-steps__num">0{i + 1}</span>
               <span>{step}</span>
             </li>
           ))}
@@ -422,24 +448,17 @@ const brownfieldSteps = [
   </section>
 
   <!-- ══════════ REPO TREE ══════════ -->
-  <section class="section" style="padding-top: 0" id="layout">
+  <section class="section hx-section" id="layout">
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
-        <div class="section-head__text">
-          <span class="eyebrow">Source layout</span>
-          <h2 class="section-title">What is in the repository.</h2>
-        </div>
-        <p class="section-lead">
-          The installer does not copy <code>.github/</code>,
-          <code>.claude-plugin/</code>, <code>.agents/</code> or
-          <code>plugins/</code> into the installed skill package. CI and
-          marketplace catalogs stay in this repository.
-        </p>
-      </div>
+      <SectionHead
+        eyebrow="Source layout"
+        title="What is in the <em>repository.</em>"
+        lead="The installer does not copy <code>.github/</code>, <code>.claude-plugin/</code>, <code>.agents/</code> or <code>plugins/</code> into the installed skill package. CI and marketplace catalogs stay in this repository."
+      />
 
-      <div class="repo-tree" data-reveal>
-        {repoTree.map((row) => (
-          <div class="repo-tree__row">
+      <div class="repo-tree hx-repo-tree" data-reveal>
+        {repoTree.map((row, i) => (
+          <div class="repo-tree__row" data-tree-row>
             <span class="repo-tree__path">{row.path}</span>
             <span class="repo-tree__note">{row.note}</span>
           </div>
@@ -448,62 +467,30 @@ const brownfieldSteps = [
     </div>
   </section>
 
-  <!-- ══════════ INSTALL FAQ ══════════ -->
-  <section class="section" id="faq">
-    <div class="wrap faq-layout">
-      <div class="faq-intro" data-reveal>
-        <span class="eyebrow">Install questions</span>
-        <h2 class="section-title">Stuck? Start here.</h2>
-        <p class="section-lead">
-          Most install issues are a missing Python command, a session that has
-          not reloaded, or a manual copy missing <code>SKILL.md</code> at its root.
-        </p>
-        <a class="btn btn--soft btn--sm" href={href("playbooks/")}>
-          Read the reference guides <span class="btn__arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
+  <FaqSection
+    eyebrow="Install questions"
+    title="Stuck? Start here."
+    lead="Most install issues are a missing Python command, a session that has not reloaded, or a manual copy missing <code>SKILL.md</code> at its root."
+    items={installFaqs}
+    linkLabel="Read the reference guides"
+    linkHref={href("playbooks/")}
+  />
 
-      <div class="faq-list" data-reveal style="--delay: 100ms">
-        {installFaqs.map((faq, i) => (
-          <details class="faq-item" open={i === 0}>
-            <summary>{faq.question}</summary>
-            <div class="faq-item__answer">{faq.answer}</div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════ CTA ══════════ -->
-  <section class="section" style="padding-top: 0">
-    <div class="wrap">
-      <div class="cta-card" data-reveal>
-        <div class="cta-card__copy">
-          <h2 class="cta-card__title">Installed. Now give it a real task.</h2>
-          <p class="cta-card__lead">
-            The reference guides show exactly what each profile and mode writes,
-            what the validator checks and how Converge binds delivered work to
-            your reported evidence.
-          </p>
-          <div class="cta-card__actions">
-            <a class="btn btn--soft" href={href("playbooks/")}>
-              Read the reference guides <span class="btn__arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="btn btn--dark" href={href("")}>Back to overview</a>
-          </div>
-        </div>
-
-        <div class="cta-card__panel">
-          <span class="cta-card__panel-label">First prompt to try</span>
-          <p class="cta-card__panel-text">
-            Plan user invitations with a decision ledger and traceable requirements.
-          </p>
-          <p class="cta-card__panel-note">
-            The skill will choose Standard, ask only genuine blocking questions in
-            one batch, and write the three core docs.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <CtaCard
+    title="Installed. Now give it a real task."
+    lead="The reference guides show exactly what each profile and mode writes, what the validator checks and how Converge binds delivered work to your reported evidence."
+    primaryLabel="Read the reference guides"
+    primaryHref={href("playbooks/")}
+    secondaryLabel="Back to overview"
+    secondaryHref={href("")}
+  >
+    <span class="cta-card__panel-label">First prompt to try</span>
+    <p class="cta-card__panel-text">
+      Plan user invitations with a decision ledger and traceable requirements.
+    </p>
+    <p class="cta-card__panel-note">
+      The skill will choose Standard, ask only genuine blocking questions in
+      one batch, and write the three core docs.
+    </p>
+  </CtaCard>
 </BaseLayout>

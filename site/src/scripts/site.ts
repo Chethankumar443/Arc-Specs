@@ -1,8 +1,11 @@
 // Page behaviour shared by every route. The site uses Astro's ClientRouter,
 // so every handler is attached on astro:page-load and removed on before-swap.
 
-const INTRO_HOLD_MS = 2300;
-const INTRO_LEAVE_MS = 520;
+import { initMotion } from "./motion";
+
+const INTRO_HOLD_MS = 2350;
+const INTRO_LEAVE_MS = 560;
+const INTRO_KEY = "arc-specs-intro-seen";
 
 let cleanupPage: (() => void) | null = null;
 let introStarted = false;
@@ -25,18 +28,51 @@ function finishIntro(intro: HTMLElement) {
       const target = document.getElementById(decodeURIComponent(hash));
       if (target) target.scrollIntoView({ block: "start" });
     }
+    // Let the GSAP motion layer know the hero can start its entrance.
+    window.dispatchEvent(new CustomEvent("arc:intro-done"));
   }, INTRO_LEAVE_MS);
 }
 
 function playIntro() {
   const intro = document.getElementById("intro");
   if (!intro) return;
-  // Show the intro only once per visit and never for reduced-motion users.
-  if (introStarted || prefersReducedMotion()) {
+  if (introStarted) {
     intro.hidden = true;
     return;
   }
+
+  // Intro.astro's inline boot script reveals the cover before first paint.
+  if (intro.dataset.pending === "1") {
+    delete intro.dataset.pending;
+    introStarted = true;
+    intro.hidden = false;
+    document.documentElement.classList.add("intro-active");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => intro.classList.add("is-playing"));
+    });
+    window.setTimeout(() => finishIntro(intro), INTRO_HOLD_MS);
+    return;
+  }
+
+  // Fallback: show the cover once per tab. Skip it for deep links and reduced motion.
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem(INTRO_KEY) === "1";
+  } catch {
+    seen = false;
+  }
+  if (seen || prefersReducedMotion() || window.location.hash) {
+    introStarted = true;
+    intro.hidden = true;
+    return;
+  }
+
   introStarted = true;
+  try {
+    sessionStorage.setItem(INTRO_KEY, "1");
+  } catch {
+    /* storage can be unavailable in private contexts */
+  }
   intro.hidden = false;
   document.documentElement.classList.add("intro-active");
 
@@ -85,26 +121,6 @@ function initPage() {
     details.addEventListener("click", onClick);
     cleanups.push(() => details.removeEventListener("click", onClick));
   });
-
-  // Scroll reveals.
-  const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
-    );
-    revealItems.forEach((item) => observer.observe(item));
-    cleanups.push(() => observer.disconnect());
-  }
 
   // Copy buttons (Command component).
   const copyFallback = (text: string): boolean => {
@@ -161,7 +177,8 @@ function initPage() {
     const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     if (!tabs.length) return;
 
-    const activate = (tab: HTMLButtonElement, focus = false) => {
+    const activate = (tab: HTMLButtonElement, focus = false, announce = true) => {
+      let activePanel: HTMLElement | null = null;
       tabs.forEach((other) => {
         const selected = other === tab;
         other.setAttribute("aria-selected", selected ? "true" : "false");
@@ -171,9 +188,17 @@ function initPage() {
         if (panel) {
           panel.classList.toggle("is-active", selected);
           panel.hidden = !selected;
+          if (selected) activePanel = panel;
         }
       });
       if (focus) tab.focus();
+      if (announce) {
+        window.dispatchEvent(
+          new CustomEvent("arc:tabchange", {
+            detail: { group, tab, panel: activePanel },
+          }),
+        );
+      }
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -210,20 +235,28 @@ function initPage() {
         const panelId = tab.getAttribute("aria-controls");
         return panelId === target.id || (panel && panelId === panel.id);
       });
-      if (match) activate(match);
+      if (match) activate(match, false, false);
     };
     applyHash();
     window.addEventListener("hashchange", applyHash);
     cleanups.push(() => window.removeEventListener("hashchange", applyHash));
   });
 
-  cleanupPage = () => cleanups.forEach((fn) => fn());
+  // GSAP motion layer (reveals, split text, scrub, parallax, accordion, filter).
+  const cleanupMotion = initMotion();
+
+  cleanupPage = () => {
+    cleanupMotion();
+    cleanups.forEach((fn) => fn());
+  };
 }
 
 function onPageLoad() {
   handledOnce = true;
-  initPage();
+  // playIntro() must run before initPage() so motion can detect that the intro
+  // overlay is holding the page and defer the hero entrance until it releases.
   playIntro();
+  initPage();
 }
 
 document.addEventListener("astro:page-load", onPageLoad);

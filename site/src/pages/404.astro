@@ -12,19 +12,29 @@ import { href } from "@/lib/url";
   path="404.html"
   noindex
 >
-  <section class="notfound">
-    <div class="wrap wrap--narrow">
-      <div class="notfound__code">404</div>
-      <h1 class="notfound__title">Not in the ledger.</h1>
-      <p class="notfound__text">
+  <section class="notfound hx-notfound">
+    <span class="hx-notfound__orb hx-notfound__orb--a" aria-hidden="true"></span>
+    <span class="hx-notfound__orb hx-notfound__orb--b" aria-hidden="true"></span>
+
+    <div class="wrap wrap--narrow hx-notfound__inner">
+      <div class="hx-notfound__code" data-notfound-code>404</div>
+      <h1 class="notfound__title" data-notfound-item>Not in the ledger.</h1>
+      <p class="notfound__text" data-notfound-item>
         This route has no row in DECISIONS.md. Either it was superseded, it
         never existed, or the link was guessed. Head back to the overview,
         install guide or reference guide index.
       </p>
-      <div class="notfound__actions">
-        <a class="btn" href={href("")}>Back to overview</a>
-        <a class="btn btn--soft" href={href("install/")}>Install &amp; update</a>
-        <a class="btn btn--soft" href={href("playbooks/")}>Reference guides</a>
+
+      <div class="hx-notfound__row" data-notfound-item aria-hidden="true">
+        <span class="hx-notfound__tag">DEC-404</span>
+        <span class="hx-notfound__rowtext">Route not found — no matching entry in the decision ledger.</span>
+        <span class="hx-notfound__status">superseded</span>
+      </div>
+
+      <div class="notfound__actions" data-notfound-item>
+        <a class="btn btn--magnetic" href={href("")}>Back to overview</a>
+        <a class="btn btn--soft btn--magnetic" href={href("install/")}>Install &amp; update</a>
+        <a class="btn btn--soft btn--magnetic" href={href("playbooks/")}>Reference guides</a>
       </div>
     </div>
   </section>

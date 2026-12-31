@@ -1,0 +1,92 @@
+---
+import SectionHead from "@/components/SectionHead.astro";
+import { fiveStages } from "@/data/site";
+---
+
+<section class="section hx-stages" id="stages">
+  <div class="wrap">
+    <SectionHead
+      eyebrow="02 · The loop"
+      title="Five stages, <em>no ceremony.</em>"
+      lead="Frame, Review, Plan, Verify and Converge. Each stage has a contract, a concrete output and a stopping point. Pick a stage to see what the agent does and what you get back."
+    />
+
+    <div class="hx-stages__layout" data-reveal>
+      <div class="hx-stages__nav">
+        <div class="hx-stages__rail" aria-hidden="true">
+          <span class="hx-stages__rail-track"></span>
+          <span class="hx-stages__rail-fill" data-stage-fill></span>
+        </div>
+
+        <div
+          class="hx-stage-tabs"
+          role="tablist"
+          aria-label="Five stages of Arc Specs"
+          data-tabs
+          data-stage-tabs
+        >
+          {fiveStages.map((stage, i) => (
+            <button
+              type="button"
+              class="hx-stage-tab"
+              role="tab"
+              id={`stage-tab-${stage.key}`}
+              aria-controls={`stage-panel-${stage.key}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <span class="hx-stage-tab__num">0{i + 1}</span>
+              <span class="hx-stage-tab__body">
+                <span class="hx-stage-tab__name">{stage.name}</span>
+                <span class="hx-stage-tab__verb">{stage.verb}</span>
+              </span>
+              <span class="hx-stage-tab__dot" aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="hx-stages__panels">
+        {fiveStages.map((stage, i) => (
+          <article
+            class={i === 0 ? "hx-stage-panel is-active" : "hx-stage-panel"}
+            role="tabpanel"
+            id={`stage-panel-${stage.key}`}
+            aria-labelledby={`stage-tab-${stage.key}`}
+            hidden={i !== 0}
+            data-stage-panel
+          >
+            <div class="hx-stage-panel__orb" aria-hidden="true">
+              <span>0{i + 1}</span>
+            </div>
+
+            <div class="hx-stage-panel__top hx-stage-panel__anim">
+              <span class="hx-stage-panel__index">Stage 0{i + 1} / 05</span>
+              <span class="hx-stage-panel__verb">{stage.verb}</span>
+            </div>
+
+            <h3 class="hx-stage-panel__title hx-stage-panel__anim">{stage.full}</h3>
+            <p class="hx-stage-panel__job hx-stage-panel__anim">{stage.job}</p>
+
+            <div class="hx-stage-panel__notes hx-stage-panel__anim">
+              <div class="hx-stage-note">
+                <span class="hx-stage-note__k">Signal</span>
+                <span class="hx-stage-note__v">{stage.signal}</span>
+              </div>
+              <div class="hx-stage-note">
+                <span class="hx-stage-note__k">Timeline</span>
+                <span class="hx-stage-note__v">{stage.timeline}</span>
+              </div>
+            </div>
+
+            <div class="hx-stage-panel__meter hx-stage-panel__anim" aria-hidden="true">
+              {fiveStages.map((_, j) => (
+                <span class={j <= i ? "is-on" : ""}></span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

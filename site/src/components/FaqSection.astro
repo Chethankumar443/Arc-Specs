@@ -1,0 +1,48 @@
+---
+import type { Faq } from "@/data/site";
+import { href } from "@/lib/url";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  items: Faq[];
+  id?: string;
+  linkLabel?: string;
+  linkHref?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  lead,
+  items,
+  id = "faq",
+  linkLabel = "Open llms.txt",
+  linkHref = href("llms.txt"),
+} = Astro.props;
+---
+
+<section class="section hx-section" id={id}>
+  <div class="wrap faq-layout">
+    <div class="faq-intro" data-reveal>
+      <span class="eyebrow"><span class="eyebrow__dot"></span>{eyebrow}</span>
+      <h2 class="section-title">{title}</h2>
+      <p class="section-lead">{lead}</p>
+      <a class="btn btn--soft btn--sm btn--magnetic" href={linkHref}>
+        {linkLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="faq-list" data-reveal>
+      {items.map((faq, i) => (
+        <details class="faq-item" data-faq open={i === 0}>
+          <summary>{faq.question}</summary>
+          <div class="faq-item__answer">
+            <div class="faq-item__body">{faq.answer}</div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

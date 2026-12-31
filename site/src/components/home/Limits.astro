@@ -1,0 +1,27 @@
+---
+import { limits } from "@/data/site";
+---
+
+<section class="section hx-limits" id="limits">
+  <div class="wrap">
+    <div class="limits-panel hx-limits__panel" data-reveal>
+      <span class="hx-limits__grid" aria-hidden="true"></span>
+      <div class="hx-limits__copy">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>10 · Honest limits</span>
+        <h2 class="section-title section-title--light">What it <em>is not.</em></h2>
+        <p class="section-lead section-lead--light">
+          Arc Specs is a skill: instructions the agent follows, not enforced
+          software. The validator proves structure and traceability, not that
+          the plan is good or the build works.
+        </p>
+        <div class="hx-limits__stamp" aria-hidden="true">NO MAGIC<br />JUST METHOD</div>
+      </div>
+
+      <ul class="limits-list hx-limits__list">
+        {limits.map((limit) => (
+          <li data-limit>{limit}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  align?: "split" | "center" | "left";
+  actionHref?: string;
+  actionLabel?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  lead,
+  align = "split",
+  actionHref,
+  actionLabel,
+} = Astro.props;
+
+const classes = [
+  "section-head",
+  align === "split" ? "section-head--split" : "",
+  align === "center" ? "" : align === "left" ? "section-head--left" : "",
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<div class={classes} data-reveal>
+  <div class="section-head__text">
+    <span class="eyebrow"><span class="eyebrow__dot"></span>{eyebrow}</span>
+    <h2 class="section-title" set:html={title} />
+  </div>
+  {lead && <p class="section-lead" set:html={lead} />}
+  {actionHref && actionLabel && (
+    <a class="btn btn--soft btn--sm btn--magnetic" href={actionHref}>
+      {actionLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  )}
+</div>
