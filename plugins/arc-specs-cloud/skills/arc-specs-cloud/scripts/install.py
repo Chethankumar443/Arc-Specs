@@ -185,7 +185,8 @@ def resolve_git_hooks_dir(project_root: Path) -> Path:
         target = raw.split(":", 1)[1].strip()
         git_dir = Path(target)
         if not git_dir.is_absolute():
-            git_dir = (root / git_dir).resolve()
+            git_dir = root / git_dir
+        git_dir = git_dir.resolve()
         if not git_dir.is_dir():
             raise InstallError(f"Git directory from {dot_git} does not exist: {git_dir}")
     else:

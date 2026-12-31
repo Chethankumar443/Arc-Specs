@@ -152,7 +152,7 @@ class InstallerTests(unittest.TestCase):
         content = hook_path.read_text(encoding="utf-8")
         self.assertIn(installer.HOOK_MARKER, content)
         self.assertNotIn(installer.HOOK_PLACEHOLDER, content)
-        self.assertIn(validator.as_posix().replace("'", "'\"'\"'"), content)
+        self.assertIn(validator.resolve().as_posix().replace("'", "'\"'\"'"), content)
         self.assertNotIn("\r\n", content)
         if os.name != "nt":
             self.assertTrue(os.access(hook_path, os.X_OK))
