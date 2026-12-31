@@ -1,0 +1,22 @@
+{
+  "name": "Arc Specs: Spec it right. Prove every change.",
+  "short_name": "Arc Specs",
+  "description": "Free, MIT-licensed Agent Skill for right-sized planning with a decision ledger, explicit assumptions, deterministic traceability and evidence over claims.",
+  "start_url": "/Arc-Specs/",
+  "scope": "/Arc-Specs/",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#123b2c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

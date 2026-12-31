@@ -1,0 +1,178 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BranchedToc, { type TocBranchItem } from "@/components/BranchedToc";
+import { site, playbooks, playbookFamilies } from "@/data/site";
+import { href } from "@/lib/url";
+
+const numbered = playbooks.map((p, index) => ({
+  ...p,
+  number: String(index + 1).padStart(2, "0"),
+  anchor: `#${p.slug}`,
+}));
+
+const playbookBranches: TocBranchItem[] = playbookFamilies.map((family) => ({
+  label: family.name,
+  children: numbered
+    .filter((p) => p.family === family.name)
+    .map((p) => ({ value: p.slug, label: `${p.number} ${p.title}` })),
+}));
+
+const routes = playbookFamilies.map((family, index) => ({
+  no: String(index + 1).padStart(2, "0"),
+  name: family.name,
+}));
+---
+
+<BaseLayout
+  page="playbooks"
+  current="playbooks"
+  path="playbooks/"
+  title={site.meta.playbooks.title}
+  description={site.meta.playbooks.description}
+>
+  <!-- ── Page hero ────────────────────────────────────────────────── -->
+  <header class="page-hero" aria-labelledby="page-title">
+    <div class="wrap page-hero__grid">
+      <div class="page-hero__copy" data-reveal>
+        <p class="margin-note">The reference guides</p>
+        <h1 id="page-title" class="page-hero__title">
+          Field guides for honest planning.
+        </h1>
+        <p class="page-hero__lead">
+          Eight reference guides and a deterministic validator sit inside Arc
+          Specs.
+        </p>
+        <nav class="page-hero__routes" aria-label="Guide families on this page">
+          {
+            routes.map((route, index) => (
+              <a class="coss-btn coss-btn--outline coss-btn--sm" href={`#family-${index + 1}`}>
+                <span>{route.no}</span> {route.name}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div class="page-hero__sheet coss-frame" data-reveal style="--reveal-delay: 130ms">
+        <article class="sheet sheet--compact coss-frame__panel" aria-label="How a planning run moves through the skill">
+          <header class="sheet__head">
+            <span class="sheet__file">how-a-plan-runs.md</span>
+            <span class="sheet__status">from request to record</span>
+          </header>
+          <div class="sheet__body">
+            <dl class="sheet__fields">
+              <div>
+                <dt>hub</dt>
+                <dd>SKILL.md: router, profiles, quick path, mode contracts, command policy</dd>
+              </div>
+              <div>
+                <dt>references</dt>
+                <dd>6 guides loaded one at a time</dd>
+              </div>
+              <div>
+                <dt>ledger</dt>
+                <dd>docs/DECISIONS.md: DEC-xx, AS-xx and change log</dd>
+              </div>
+              <div>
+                <dt>plan</dt>
+                <dd>docs/SPEC.md and docs/PLAN.md in exact tables</dd>
+              </div>
+              <div>
+                <dt>rule</dt>
+                <dd>Every FR/NFR links to DEC, a task and a test</dd>
+              </div>
+              <div>
+                <dt>close</dt>
+                <dd>docs/EVIDENCE.md from user-reported output only</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Playbook index ───────────────────────────────────────────── -->
+  <div class="playbooks">
+    <div class="wrap playbooks__grid">
+      <aside class="playbooks__rail" aria-label="Reference guide contents">
+        <p class="toc-title">Contents</p>
+        <BranchedToc
+          client:load
+          items={playbookBranches}
+          defaultOpen={[0, 1]}
+          defaultActive="quick-path"
+        />
+        <div class="docs__toc-foot">
+          <p>Ready to try them?</p>
+          <a class="text-link" href={href("install/")}>Install the skill</a>
+        </div>
+      </aside>
+
+      <div class="playbooks__main">
+        {
+          playbookFamilies.map((family, familyIndex) => (
+            <section
+              class="pb-family"
+              id={`family-${familyIndex + 1}`}
+              aria-labelledby={`family-title-${familyIndex + 1}`}
+            >
+              <header class="pb-family__head" data-reveal>
+                <h2 id={`family-title-${familyIndex + 1}`} class="t-section">
+                  {family.name}
+                </h2>
+                <p>{family.note}</p>
+              </header>
+
+              {numbered
+                .filter((p) => p.family === family.name)
+                .map((p) => (
+                  <article class="pb" id={p.slug} data-reveal>
+                    <header class="pb__header">
+                      <p class="pb__file">{p.file}</p>
+                      <h3 class="pb__title">{p.title}</h3>
+                    </header>
+                    <div class="pb__body">
+                      <dl class="pb__facts">
+                        <div>
+                          <dt>Use it when</dt>
+                          <dd>{p.when}</dd>
+                        </div>
+                        <div>
+                          <dt>What you get</dt>
+                          <dd>{p.output}</dd>
+                        </div>
+                      </dl>
+                      <div class="pb__ask">
+                        <p class="pb__ask-label">Ask it like this</p>
+                        <p class="pb__ask-text">“{p.prompt}”</p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Next step ────────────────────────────────────────────────── -->
+  <aside class="page-cta surface-dark" aria-labelledby="cta-title">
+    <div class="wrap page-cta__inner">
+      <div data-reveal>
+        <p class="margin-note">Next</p>
+        <h2 id="cta-title" class="t-section">Put the guides to work.</h2>
+        <p class="t-body t-body--dark">
+          Install the skill in your agent, open your project, and ask for a
+          plan. Small work stays in chat; larger work gets a ledger and a
+          verifiable chain.
+        </p>
+      </div>
+      <div class="page-cta__actions" data-reveal style="--reveal-delay: 100ms">
+        <a class="btn btn--paper" href={href("install/")}>Install the skill</a>
+        <a class="btn btn--line-dark" href={site.repo}>Read the repository</a>
+      </div>
+    </div>
+  </aside>
+</BaseLayout>

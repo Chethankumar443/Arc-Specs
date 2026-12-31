@@ -1,0 +1,19 @@
+---
+import HeaderNav from "@/components/HeaderNav";
+import { site } from "@/data/site";
+import { href } from "@/lib/url";
+
+interface Props {
+  current?: "home" | "install" | "playbooks" | "notFound";
+}
+---
+
+<header class="site-header-shell" id="site-header">
+  <HeaderNav
+    client:load
+    homeHref={href("")}
+    installHref={href("install/")}
+    playbooksHref={href("playbooks/")}
+    repoHref={site.repo}
+  />
+</header>

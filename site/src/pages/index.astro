@@ -1,0 +1,336 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Stamp from "@/components/Stamp.astro";
+import HeroSpotlight from "@/components/HeroSpotlight";
+import HeroSlogans from "@/components/HeroSlogans";
+import { FlickeringGrid } from "@/components/ui/flickering-grid";
+import FactsMarquee from "@/components/FactsMarquee.astro";
+import DisciplinesStage from "@/components/DisciplinesStage";
+import InstallTabs from "@/components/InstallTabs";
+import {
+  site,
+  capabilities,
+  playbooks,
+  faqs,
+  limits,
+} from "@/data/site";
+import { href } from "@/lib/url";
+
+const featured = playbooks.filter((p) => p.featured);
+---
+
+<BaseLayout
+  page="home"
+  current="home"
+  title={site.meta.home.title}
+  description={site.meta.home.description}
+>
+  <!-- ── Hero ─────────────────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <FlickeringGrid
+      client:idle
+      className="hero__flicker"
+      squareSize={3}
+      gridGap={8}
+      color="#123b2c"
+      maxOpacity={0.07}
+      flickerChance={0.16}
+    />
+    <div class="hero__spotlights" aria-hidden="true"></div>
+    <HeroSpotlight client:idle />
+    <div class="wrap hero__center">
+      <div class="hero__main">
+        <p class="hero__intro" data-reveal style="--reveal-delay: 80ms">
+          Introducing Arc Specs
+        </p>
+
+        <h1 id="hero-title" class="hero__title" data-reveal style="--reveal-delay: 240ms">
+          <HeroSlogans client:load />
+        </h1>
+
+        <p class="hero__lead" data-reveal style="--reveal-delay: 440ms">
+          A free Agent Skill for right-sized planning: a decision ledger,
+          explicit assumptions, deterministic traceability and evidence over
+          claims.
+        </p>
+      </div>
+
+      <div class="hero__bottom" data-reveal style="--reveal-delay: 640ms">
+        <div class="hero__actions">
+          <a class="coss-btn coss-btn--default coss-btn--lg" href={href("install/")}>Install the skill</a>
+        </div>
+
+        <p class="hero__fine">
+          Free forever under MIT. Plain Markdown. No API keys, no account.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FactsMarquee />
+
+  <!-- ── Five stages ──────────────────────────────────────────────── -->
+  <section class="disciplines section-pad" id="disciplines" aria-labelledby="disciplines-title">
+    <div class="wrap">
+      <DisciplinesStage client:visible />
+    </div>
+  </section>
+
+  <!-- ── The loop ─────────────────────────────────────────────────── -->
+  <section class="loop section-pad" id="how-it-works" aria-labelledby="loop-title">
+    <div class="wrap split split--center">
+      <div class="split__intro" data-reveal>
+        <h2 id="loop-title" class="t-section">
+          Right-sized plans that survive the build.
+        </h2>
+        <p class="t-body">
+          Most planning docs drift from the code before the first pull
+          request. Arc Specs writes only what the risk calls for, ties every
+          decision to a requirement and a task, and later checks delivered
+          work against your reported evidence.
+        </p>
+      </div>
+
+      <ol class="loop__list" role="list">
+        <li class="loop__step" data-reveal>
+          <span class="loop__num" aria-hidden="true">01</span>
+          <div class="loop__content">
+            <h3 class="t-title">Frame the real problem.</h3>
+            <p>
+              Start with <strong>Quick</strong> for small changes: the agent
+              answers in chat with refined intent, assumptions and acceptance
+              checks, and writes no docs. For larger work it moves to
+              <strong>Standard</strong> or <strong>Full</strong>, asks only
+              genuine blocking questions, and records every material unknown
+              as an <code class="code-inline">AS-xx</code> assumption.
+            </p>
+          </div>
+        </li>
+        <li class="loop__step" data-reveal style="--reveal-delay: 90ms">
+          <span class="loop__num" aria-hidden="true">02</span>
+          <div class="loop__content">
+            <h3 class="t-title">Plan, verify and hand off.</h3>
+            <p>
+              The agent applies a critical architecture review, writes only
+              the selected profile's artifacts, and gives you the deterministic
+              validator command. You run it; exit <code class="code-inline">0</code>
+              means the docs are structurally traceable. The handoff points at
+              the first runnable task and the commands you run yourself.
+            </p>
+          </div>
+        </li>
+        <li class="loop__step" data-reveal style="--reveal-delay: 180ms">
+          <span class="loop__num" aria-hidden="true">03</span>
+          <div class="loop__content">
+            <h3 class="t-title">Converge with evidence.</h3>
+            <p>
+              After the build, paste your command output. Converge records
+              <code class="code-inline">docs/EVIDENCE.md</code> only from what
+              you reported, separates code observations from test results,
+              updates a task to <code class="code-inline">Done</code> or a
+              phase gate to <code class="code-inline">Pass</code> only with
+              real evidence, and reports requirement drift.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Capability ledger ────────────────────────────────────────── -->
+  <section class="capabilities section-pad" aria-labelledby="cap-title">
+    <div class="wrap">
+      <div class="cap-head--center" data-reveal>
+        <h2 id="cap-title" class="t-section">One skill, a full planning discipline.</h2>
+        <p class="t-body">
+          Nine kinds of planning work a senior architect would insist on, each
+          backed by exact artifacts and a validator that checks the chain.
+        </p>
+        <a class="text-link" href={href("playbooks/")}>Read the reference guides</a>
+      </div>
+
+      <div class="coss-frame">
+        <div class="cap-list cap-list--grid">
+          {
+            capabilities.map((cap, index) => (
+              <article class="cap coss-frame__panel" data-reveal style={`--reveal-delay: ${(index % 4) * 60}ms`}>
+                <div class="cap__head">
+                  <h3 class="cap__title">{cap.title}</h3>
+                  <p class="cap__file">{cap.files}</p>
+                </div>
+                <p class="cap__body">{cap.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Playbooks preview ────────────────────────────────────────── -->
+  <section class="preview section-pad" aria-labelledby="preview-title">
+    <div class="wrap">
+      <div class="preview__head" data-reveal>
+        <div>
+          <h2 id="preview-title" class="t-section">
+            Eight reference guides, loaded on demand.
+          </h2>
+        </div>
+        <div class="preview__aside">
+          <p>
+            The hub carries the hard rules. Each reference file is read in full
+            only when a profile or mode needs it, so the skill stays sharp
+            without carrying every checklist into every conversation.
+          </p>
+          <a class="text-link" href={href("playbooks/")}>See all 8 guides</a>
+        </div>
+      </div>
+
+      <ul class="preview__grid preview__grid--framed" role="list">
+        {
+          featured.map((p, index) => (
+            <li class="coss-frame" data-reveal style={`--reveal-delay: ${(index % 2) * 80}ms`}>
+              <div class="pv coss-frame__panel">
+                <p class="pv__file">{p.file}</p>
+                <h3 class="pv__title">
+                  <a href={`${href("playbooks/")}#${p.slug}`}>{p.title}</a>
+                </h3>
+                <p class="pv__when">{p.when}</p>
+                <p class="pv__out">
+                  <span>You get</span> {p.output}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── FAQ ──────────────────────────────────────────────────────── -->
+  <section class="faq section-pad" id="faq" aria-labelledby="faq-title">
+    <div class="wrap split split--center">
+      <div class="split__intro" data-reveal>
+        <h2 id="faq-title" class="t-section">Questions, answered plainly.</h2>
+        <p class="t-body">
+          Clear answers about profiles, the decision ledger, the validator and
+          where Arc Specs stops.
+        </p>
+        <a class="text-link" href={`${site.repo}/blob/main/README.md#faq`}>
+          More in the README
+        </a>
+      </div>
+
+      <div class="faq__list">
+        {
+          faqs.map((faq, index) => (
+            <details
+              class="qa"
+              name="faq"
+              open={index === 0}
+              data-reveal
+              style={`--reveal-delay: ${Math.min(index, 4) * 50}ms`}
+            >
+              <summary>
+                <span>{faq.question}</span>
+                <span class="qa__icon" aria-hidden="true" />
+              </summary>
+              <div class="qa__body">
+                <p>{faq.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Honest limits ────────────────────────────────────────────── -->
+  <section class="limits" aria-labelledby="limits-title">
+    <div class="wrap limits__grid">
+      <ul class="limits__list" role="list">
+        {
+          limits.map((limit, index) => (
+            <li data-reveal style={`--reveal-delay: ${index * 50}ms`}>
+              {limit}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="limits__heading" data-reveal>
+        <h2 id="limits-title" class="t-section">What it will not do.</h2>
+        <p class="limits__aside">
+          Trust comes from clear boundaries, not inflated promises.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Install ──────────────────────────────────────────────────── -->
+  <section class="install-cta section-pad" id="install" aria-labelledby="install-title">
+    <div class="wrap install-cta__grid">
+      <div class="install-cta__intro" data-reveal>
+        <h2 id="install-title" class="t-section">Start in one command.</h2>
+        <p class="t-body">
+          Run the Python installer, add the managed plugin in Claude Code, or
+          copy the folder by hand. No account, no key, no setup maze.
+        </p>
+        <ul class="install-cta__points" role="list">
+          <li>Works with Claude Code, Codex, Cursor, OpenCode and Antigravity.</li>
+          <li>Keeps specifications and evidence in your project, not in the skill folder.</li>
+          <li>Plain Markdown you can read, edit and commit with your code.</li>
+        </ul>
+        <a class="text-link" href={href("install/")}>
+          Read the full install and update guide
+        </a>
+      </div>
+
+      <div class="install-cta__panel" data-reveal style="--reveal-delay: 140ms">
+        <InstallTabs client:idle />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Author's note ────────────────────────────────────────────── -->
+  <article class="author section-pad" aria-labelledby="author-title">
+    <div class="wrap author__wrap">
+      <div class="author__letter" data-reveal>
+        <h2 id="author-title" class="t-section">
+          Plans fail quietly when decisions live only in someone's head.
+        </h2>
+        <div class="author__prose">
+          <p>
+            Most process advice swings between two extremes: no planning at
+            all, or forty pages of ceremony for a one-file change. Both lose
+            the thread. What actually matters is the decision, why it was
+            made, what was assumed, and whether the delivered work matches it.
+          </p>
+          <p>
+            So Arc Specs scales the paperwork to the risk. Small work stays in
+            chat. Larger work earns a ledger, explicit assumptions, traceable
+            requirements and a validator that checks the chain. After the
+            build, evidence decides what is done.
+          </p>
+          <p>
+            It is free, open source, and plain Markdown because your project
+            record should belong to you: yours to read, yours to edit, yours to
+            keep.
+          </p>
+        </div>
+        <div class="author__sign">
+          <div class="author__sign-info">
+            <p class="author__sig">Chethan Kumar Jagadish Ulavi</p>
+            <p class="author__role">Author and maintainer, Arc Specs</p>
+            <p class="author__links">
+              <a href={site.author.github}>GitHub</a>
+              <a href={`mailto:${site.author.email}`}>{site.author.email}</a>
+            </p>
+          </div>
+          <div class="author__mark" aria-hidden="true">
+            <Stamp size={108} id="author-stamp" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

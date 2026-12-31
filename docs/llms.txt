@@ -1,0 +1,105 @@
+# Arc Specs
+
+> Arc Specs is a free, MIT-licensed Agent Skill for right-sized project and feature planning. It handles small changes in chat without documents, turns larger ideas into the smallest useful set of planning documents, and keeps decisions, assumptions, requirements, tasks and tests traceable. A deterministic standard-library validator checks structure and traceability; a later Converge mode records only user-reported evidence against the locked spec. The agent never runs your build, test or deploy commands.
+
+Version 2.3.0, reviewed 31 Dec 2026. License: MIT. Author: Chethan Kumar Jagadish Ulavi (https://github.com/Chethankumar443/Arc-Specs).
+
+## Pages
+
+- [Overview](https://chethankumar443.github.io/Arc-Specs/): what the skill is, the five stages, the decision ledger and honest limits.
+- [Install and update](https://chethankumar443.github.io/Arc-Specs/install/): install, use, update and remove with the Python installer, the Claude Code plugin or a manual copy.
+- [Reference guides](https://chethankumar443.github.io/Arc-Specs/playbooks/): the 8 reference guides and the deterministic validator, when to use each and what it returns.
+
+## Five stages
+
+Arc Specs works through Frame, Review, Plan, Verify and Converge. It right-sizes process to risk: Quick stays in chat with no documents, Standard writes three core docs, and Full adds testing, navigation, deployment and phase gates.
+
+## Quick install
+
+```
+git clone https://github.com/Chethankumar443/Arc-Specs.git
+python scripts/install.py --agent claude
+claude plugin marketplace add Chethankumar443/Arc-Specs
+claude plugin install arc-specs@arc-specs
+```
+
+Requires an agent that can read and write files and fetch web pages. No scripts, API keys, accounts or configuration files are required for the skill itself. The optional installer and validator need Python 3.10+ and use only the standard library.
+
+## The 8 reference guides
+
+### Understand the work
+
+- [Quick path and router](https://chethankumar443.github.io/Arc-Specs/playbooks/#quick-path): You have a small project, bug fix or change, or you need the agent to choose the right path before reading more. Output: Chat-only refined intent, key assumptions and acceptance checks, or a routed mode with no unnecessary documents.
+- [Profiles and workflow](https://chethankumar443.github.io/Arc-Specs/playbooks/#workflow): You want a Standard or Full plan, brownfield evolution, config handling or mode boundaries. Output: Profile selection, exact writes, handoff rules and mode contracts.
+
+### Clarify and decide
+
+- [Grill mode](https://chethankumar443.github.io/Arc-Specs/playbooks/#grill): You want every material doubt surfaced before planning or building, or you say “grill me”. Output: Numbered batches of questions with options, defaults, delegated assumptions, deferred items and a proceed recommendation.
+- [Assess mode](https://chethankumar443.github.io/Arc-Specs/playbooks/#assess): You need a timeboxed feasibility or go/no-go call before committing to a plan. Output: Read-only comparison of 2-4 options including reuse or do nothing, then Go, Clarify or No-go with evidence, assumptions and risks.
+
+### Plan and review
+
+- [Architecture review](https://chethankumar443.github.io/Arc-Specs/playbooks/#architecture-review): A Standard or Full plan needs a critical look at design, alternatives, contracts and failure modes. Output: Chosen design, strongest rejected alternatives, material risks and a required Alternatives and Risks table.
+- [Document templates](https://chethankumar443.github.io/Arc-Specs/playbooks/#templates): The agent is about to write SPEC.md, PLAN.md, DECISIONS.md or Full-only documents. Output: Exact headings and tables the validator reads: DEC-xx, AS-xx, FR/NFR, tasks, tests, evidence, change log and phase gates.
+
+### Verify and converge
+
+- [Evidence converge](https://chethankumar443.github.io/Arc-Specs/playbooks/#converge): Work has been built and you want it checked against the locked spec without invented passes. Output: docs/EVIDENCE.md from user-reported output only, code observations separated from test results, updated task statuses and gates, and drift notes.
+- [Deterministic validator](https://chethankumar443.github.io/Arc-Specs/playbooks/#validator): You need to check document structure, IDs, links, task dependencies, evidence rows or phase gates. Output: Exit 0 for structurally traceable docs, or exit 1 with rule ID, file, line, problem and suggested action. Exit 2 for usage errors.
+
+## Honest limits
+
+- It is a skill: instructions the agent follows, not enforced software.
+- The validator proves structural traceability, not that the architecture is right, the requirements are complete, or the build works.
+- The agent never runs install, build, test, lint, migration, deploy, or server commands. You run them and report the output.
+- Converge cannot make unrun checks pass. Anything you did not report stays unverified.
+- Quick writes no documents. Ask for Standard when you want a decision ledger and traceability.
+- Optional plugins route to companion skills only when those companions are already installed. Nothing is installed automatically.
+
+## Frequently asked questions
+
+### Is Arc Specs free?
+
+Yes. It is free and open source under the MIT license. There is no paid tier, no account and no API key. Your agent's own model and web-search usage is billed by whoever provides your agent.
+
+### What makes it different from a spec template?
+
+A template only gives you headings. Arc Specs routes the request, chooses a right-sized profile, challenges assumptions, records decisions, checks deterministic traceability and hands off to a coding workflow. Small changes stay chat-only with no documents at all.
+
+### Which AI agents does it work with?
+
+Any host that follows the open Agent Skills format, including Claude Code, Codex, Cursor, OpenCode and Antigravity. It is plain Markdown with no runtime dependency. Optional plugin packages cover Claude Code and Codex, including a cloud-session edition and opt-in integrations.
+
+### Does it need API keys, Node.js or third-party Python packages?
+
+No. The skill needs only an agent that can read and write files and fetch web pages. The optional validator, installer and plugin builder require Python 3.10+ and use only the standard library. Node.js is only for building this website in the repository.
+
+### Does it run my build, tests or install commands?
+
+No. The command policy keeps you in charge: the agent never runs install, build, test, lint, migration, deploy or server commands, and only read-only git commands are allowed by default. It prints the exact commands and expected result for you to run. Anything you have not run is reported as unverified.
+
+### What is the decision ledger?
+
+docs/DECISIONS.md records the raw request, locked DEC-xx decisions, explicit AS-xx assumptions, scope or contract changes, gates, verdicts and a change log. Decisions link to FR/NFR requirements in both directions. Reversals add a new row with Supersedes rather than editing old history.
+
+### When do I get documents instead of a chat-only answer?
+
+Quick is the default for small projects, bug fixes and small changes and writes nothing. Standard applies when docs or traceability are requested, multiple sessions or components are involved, or a shared contract changes. Full applies to money, permissions, privacy, safety, regulated data, multi-consumer migrations, multiple teams or long-lived production systems. A high-risk trigger is not silenced by asking for quick.
+
+### What does Converge mode do?
+
+After implementation, Converge compares code and tests against the locked spec. It never edits code, tests or requirements. It records docs/EVIDENCE.md only from user-reported command output, separates code observations (Observed, Partial, Missing) from test results (Pass, Fail, Unverified), updates tasks and Full phase gates only when evidence supports them, and reports requirement drift.
+
+### What does verify_specs.py check, and what does it not check?
+
+It checks required files, exact heading order, non-empty prose, assumptions, symmetric DEC and FR/NFR links, alternatives and risks, optional contracts, task statuses and dependencies, test coverage, evidence rows, change logs, phase gates, placeholders, AGENTS.md routing, .arc-specs.json and Mermaid fences. It does not judge whether the architecture is right, requirements are complete, referenced tests exist or pass, or deployment works. Exit 0 means structurally traceable, not that the plan is good or the build is done.
+
+### Can I use it on an existing repository or for client projects?
+
+Yes. Arc Specs keeps living specs, updates affected sections while keeping unaffected IDs stable, archives superseded plans under docs/changes/ when you want history, and appends to evidence. Run it in each project or client folder. The MIT license lets you use, modify and share it while keeping the copyright notice.
+
+## Plain files
+
+- [Full text for assistants](https://chethankumar443.github.io/Arc-Specs/llms-full.txt)
+- [Sitemap](https://chethankumar443.github.io/Arc-Specs/sitemap.xml)
+- [Source repository](https://github.com/Chethankumar443/Arc-Specs)

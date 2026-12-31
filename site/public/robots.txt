@@ -1,0 +1,6 @@
+# Arc Specs: https://chethankumar443.github.io/Arc-Specs/
+User-agent: *
+Allow: /
+
+Sitemap: https://chethankumar443.github.io/Arc-Specs/sitemap.xml
+# Plain text for assistants: https://chethankumar443.github.io/Arc-Specs/llms.txt

@@ -1,0 +1,283 @@
+# Arc Specs
+Spec it right. Prove every change.
+
+URL: https://chethankumar443.github.io/Arc-Specs/
+Repository: https://github.com/Chethankumar443/Arc-Specs
+Author: Chethan Kumar Jagadish Ulavi (https://github.com/Chethankumar443, chethankumar.ulavi.00075@gmail.com)
+License: MIT, copyright 2026 Chethan Kumar Jagadish Ulavi
+Version: 2.3.0, last reviewed 31 Dec 2026
+
+## Summary
+
+Arc Specs is a free, MIT-licensed Agent Skill for right-sized project and feature planning. It handles small changes in chat without documents, turns larger ideas into the smallest useful set of planning documents, and keeps decisions, assumptions, requirements, tasks and tests traceable. A deterministic standard-library validator checks structure and traceability; a later Converge mode records only user-reported evidence against the locked spec. The agent never runs your build, test or deploy commands.
+
+Free, open-source Agent Skill for right-sized project and feature planning with a decision ledger, explicit assumptions, traceable requirements and evidence over claims.
+
+## At a glance
+
+- core documents: 3. SPEC.md, PLAN.md and DECISIONS.md for Standard.
+- reference guides: 6. Loaded only when a profile or mode needs them.
+- third-party dependencies: 0. Python 3.10+ standard library only.
+- free and open: MIT. Use it, modify it, share it.
+
+## How the loop works
+
+1. Frame the work. The agent reads the repository, chooses a right-sized profile (Quick, Standard or Full), asks only genuine blocking questions in one batch and records every material unknown as an explicit AS-xx assumption.
+2. Review and plan. It applies a critical architecture review, records DEC-xx decisions with the strongest rejected alternatives and risks, and writes only the artifacts the selected profile needs.
+3. Verify and hand off. You run the deterministic validator. Exit 0 proves structural traceability; the handoff names the first runnable task and the commands you run yourself.
+4. Converge with evidence. After the build, paste your command output. Converge records docs/EVIDENCE.md only from what you reported, separates code observations from test results, and reports drift.
+
+## Five stages
+
+- Frame (Frame the real problem), scope: Read the repository, ask only genuine blocking questions in one batch, and challenge assumptions before writing anything. Material unknowns become explicit assumptions. Signal: A chosen profile, real scope and at most five blocking questions. Timeline: Minutes, not meetings.
+- Review (Critical architecture review), challenge: Apply the senior architect checklist: compare alternatives, name risks, check contracts and reject wasteful or duplicated designs. Signal: Chosen design and strongest rejected alternatives recorded in PLAN.md. Timeline: Before any code is written.
+- Plan (Profile-sized artifacts), record: Write only what the selected profile needs. Quick writes nothing; Standard writes three core docs; Full adds testing, navigation, deployment and phase gates. Signal: Exact tables for DEC-xx, AS-xx, FR/NFR, tasks, tests and coverage. Timeline: One pass; no ceremony for small work.
+- Verify (Deterministic traceability check), prove: The user runs verify_specs.py. It checks headings, IDs, links, dependencies, placeholders and evidence with no third-party packages. Signal: Exit 0 for structurally traceable docs, or a rule-by-rule issue list. Timeline: Seconds to run; exit 0/1/2.
+- Converge (Evidence-backed converge), deliver: After build, record only user-reported output in EVIDENCE.md. Separate code observations from test results and update tasks or gates only when evidence supports it. Signal: EV-xx rows tied to FR/NFR and tasks; Done tasks and Pass gates cite real evidence. Timeline: After build, on demand.
+
+## Capabilities
+
+- Right-sized profiles (SKILL.md): Quick handles small changes in chat with no documents. Standard writes three core docs. Full adds testing, navigation, deployment and phase gates when risk demands it.
+- Decision ledger (docs/DECISIONS.md): Every locked decision is a DEC-xx row in docs/DECISIONS.md. Assumptions, scope changes, gates and verdicts stay recorded; reversals use Supersedes instead of rewriting history.
+- Explicit assumptions (AS-xx table, references/grill.md): Material unknowns are never silent. Each becomes an AS-xx row with kind, resolution or revisit trigger. Opt-in Grill surfaces every doubt in numbered batches with defaults and You decide.
+- Critical architecture review (references/architecture-review.md): The senior architect mandate challenges unclear, wasteful or risky ideas and records the chosen design, strongest rejected alternatives, risks and optional contracts before code is written.
+- Real traceability (DEC <-> FR/NFR, Tasks): Requirements link symmetrically to DEC rows. Every FR and NFR is covered by at least one task and one test mapping row. Tasks carry status, dependencies and cycle checks.
+- Deterministic validator (scripts/verify_specs.py): A standard-library Python validator checks exact headings, prose, tables, IDs, links, dependencies, placeholders, evidence and phase gates. Exit 0 proves structure, not that the plan is good.
+- Assess and Grill (references/assess.md, grill.md): Read-only Assess compares options and ends Go, Clarify or No-go. Grill is an optional exhaustive clarification interview that writes no files and starts no implementation until you agree.
+- Evidence-backed converge (docs/EVIDENCE.md, references/converge.md): After implementation, Converge records only your reported command output in docs/EVIDENCE.md. Code observations stay separate from test results; tasks and phase gates move only when evidence supports it.
+- Brownfield and safety (references/workflow.md, command policy): Update living specs in place, keep unaffected IDs stable, archive superseded plans under docs/changes/ and append to evidence. The agent never runs install, build, test or deploy commands.
+
+## The 8 reference guides
+
+### Understand the work
+
+Choose the smallest profile that fits and route the request.
+
+#### Quick path and router
+
+Reference: SKILL.md
+
+Use it when: You have a small project, bug fix or change, or you need the agent to choose the right path before reading more.
+What you get: Chat-only refined intent, key assumptions and acceptance checks, or a routed mode with no unnecessary documents.
+Example prompt: Fix the CSV export bug; keep it quick.
+
+#### Profiles and workflow
+
+Reference: references/workflow.md
+
+Use it when: You want a Standard or Full plan, brownfield evolution, config handling or mode boundaries.
+What you get: Profile selection, exact writes, handoff rules and mode contracts.
+Example prompt: Plan user invitations with a decision ledger and traceable requirements.
+
+### Clarify and decide
+
+Surface real doubts, challenge assumptions, and call feasibility honestly.
+
+#### Grill mode
+
+Reference: references/grill.md
+
+Use it when: You want every material doubt surfaced before planning or building, or you say “grill me”.
+What you get: Numbered batches of questions with options, defaults, delegated assumptions, deferred items and a proceed recommendation.
+Example prompt: Grill me on this idea before we write any code.
+
+#### Assess mode
+
+Reference: references/assess.md
+
+Use it when: You need a timeboxed feasibility or go/no-go call before committing to a plan.
+What you get: Read-only comparison of 2-4 options including reuse or do nothing, then Go, Clarify or No-go with evidence, assumptions and risks.
+Example prompt: Assess whether we should build this in-house or reuse a vendor. Go or no-go?
+
+### Plan and review
+
+Record the design, rejected alternatives and exact traceable document tables.
+
+#### Architecture review
+
+Reference: references/architecture-review.md
+
+Use it when: A Standard or Full plan needs a critical look at design, alternatives, contracts and failure modes.
+What you get: Chosen design, strongest rejected alternatives, material risks and a required Alternatives and Risks table.
+Example prompt: Review the architecture for the sync engine and record alternatives and risks.
+
+#### Document templates
+
+Reference: references/templates.md
+
+Use it when: The agent is about to write SPEC.md, PLAN.md, DECISIONS.md or Full-only documents.
+What you get: Exact headings and tables the validator reads: DEC-xx, AS-xx, FR/NFR, tasks, tests, evidence, change log and phase gates.
+Example prompt: Write the Standard profile documents from these templates.
+
+### Verify and converge
+
+Prove structure deterministically, then tie delivered work to user-reported evidence.
+
+#### Evidence converge
+
+Reference: references/converge.md
+
+Use it when: Work has been built and you want it checked against the locked spec without invented passes.
+What you get: docs/EVIDENCE.md from user-reported output only, code observations separated from test results, updated task statuses and gates, and drift notes.
+Example prompt: I ran the tests; here is the output. Converge the spec with evidence.
+
+#### Deterministic validator
+
+Reference: scripts/verify_specs.py
+
+Use it when: You need to check document structure, IDs, links, task dependencies, evidence rows or phase gates.
+What you get: Exit 0 for structurally traceable docs, or exit 1 with rule ID, file, line, problem and suggested action. Exit 2 for usage errors.
+Example prompt: Run verify_specs.py for the full profile with --ui --deploy --evidence.
+
+## Install, use, update and remove
+
+There are three routes. Use one route per agent.
+
+### Route A: Python installer
+
+Requires Python 3.10+ (standard library only). Run from the Arc Specs checkout.
+
+```
+python scripts/install.py --agent claude
+python scripts/install.py --agent claude --scope project
+python scripts/install.py --skills-dir ~/.config/opencode/skills
+python scripts/install.py --agent claude --dry-run
+python scripts/install.py --agent claude --force
+python scripts/install.py --agent claude --hook .
+```
+
+Use py -3 on Windows or python3 on macOS and Linux when python is unavailable. The installer refuses unsafe destinations and never modifies your project documents.
+
+### Route B: Claude Code plugin
+
+```
+claude plugin marketplace add Chethankumar443/Arc-Specs
+/plugin marketplace add Chethankumar443/Arc-Specs
+claude plugin install arc-specs@arc-specs
+/plugin install arc-specs@arc-specs
+claude plugin list
+claude plugin update arc-specs@arc-specs
+claude plugin uninstall arc-specs@arc-specs
+claude plugin marketplace update arc-specs
+```
+
+Five installable plugins ship in the marketplace: arc-specs (core, required), arc-specs-cloud (cloud-session edition), arc-specs-ponytail, arc-specs-find-skills and arc-specs-prompt-translator. Integration plugins bundle routing only and never install companion skills or hooks. The plugin skill is namespaced as /arc-specs:arc-specs.
+
+### Route C: manual copy
+
+Clone https://github.com/Chethankumar443/Arc-Specs.git, then copy the package root into your agent's skills directory. A copy in .agents/skills/arc-specs/ works for Antigravity, OpenCode, Codex, Cursor and most Agent Skills hosts; Claude Code reads .claude/skills/arc-specs/. Keep SKILL.md at the root of the installed folder. Update by replacing the folder; remove by deleting it.
+
+### Host paths
+
+- Antigravity (IDE, App, CLI): project .agents/skills/arc-specs/; global ~/.gemini/config/skills/arc-specs/ or ~/.agents/skills/arc-specs/
+- OpenCode: project .opencode/skills/arc-specs/ (also reads .agents/skills/); global ~/.config/opencode/skills/arc-specs/ or ~/.agents/skills/arc-specs/
+- Claude Code: project .claude/skills/arc-specs/; global ~/.claude/skills/arc-specs/
+- Codex, Cursor and other Agent Skills hosts: project .agents/skills/arc-specs/; global ~/.agents/skills/arc-specs/
+
+### Everyday prompts
+
+- Plan a small change: "Fix the CSV export bug; keep it quick."
+- Plan a feature: "Plan user invitations with a decision ledger and traceable requirements."
+- Plan a high-risk system: "Plan payments and permissions. Full profile with phase gates."
+- Review the architecture: "Review the architecture for the sync engine and record alternatives and risks."
+- Grill an idea: "Grill me on this idea before we write any code."
+- Assess feasibility: "Assess whether we should build this in-house or reuse a vendor. Go or no-go?"
+- Hand off to build: "Give the coding workflow a compact handoff from docs/PLAN.md."
+- Converge after build: "I ran the tests; here is the output. Converge the spec with evidence."
+- Audit a repository: "Audit this repository for what breaks under load."
+- Review a pull request: "Review this PR against the locked spec."
+
+## Honest limits
+
+- It is a skill: instructions the agent follows, not enforced software.
+- The validator proves structural traceability, not that the architecture is right, the requirements are complete, or the build works.
+- The agent never runs install, build, test, lint, migration, deploy, or server commands. You run them and report the output.
+- Converge cannot make unrun checks pass. Anything you did not report stays unverified.
+- Quick writes no documents. Ask for Standard when you want a decision ledger and traceability.
+- Optional plugins route to companion skills only when those companions are already installed. Nothing is installed automatically.
+
+## Frequently asked questions
+
+### Is Arc Specs free?
+
+Yes. It is free and open source under the MIT license. There is no paid tier, no account and no API key. Your agent's own model and web-search usage is billed by whoever provides your agent.
+
+### What makes it different from a spec template?
+
+A template only gives you headings. Arc Specs routes the request, chooses a right-sized profile, challenges assumptions, records decisions, checks deterministic traceability and hands off to a coding workflow. Small changes stay chat-only with no documents at all.
+
+### Which AI agents does it work with?
+
+Any host that follows the open Agent Skills format, including Claude Code, Codex, Cursor, OpenCode and Antigravity. It is plain Markdown with no runtime dependency. Optional plugin packages cover Claude Code and Codex, including a cloud-session edition and opt-in integrations.
+
+### Does it need API keys, Node.js or third-party Python packages?
+
+No. The skill needs only an agent that can read and write files and fetch web pages. The optional validator, installer and plugin builder require Python 3.10+ and use only the standard library. Node.js is only for building this website in the repository.
+
+### Does it run my build, tests or install commands?
+
+No. The command policy keeps you in charge: the agent never runs install, build, test, lint, migration, deploy or server commands, and only read-only git commands are allowed by default. It prints the exact commands and expected result for you to run. Anything you have not run is reported as unverified.
+
+### What is the decision ledger?
+
+docs/DECISIONS.md records the raw request, locked DEC-xx decisions, explicit AS-xx assumptions, scope or contract changes, gates, verdicts and a change log. Decisions link to FR/NFR requirements in both directions. Reversals add a new row with Supersedes rather than editing old history.
+
+### When do I get documents instead of a chat-only answer?
+
+Quick is the default for small projects, bug fixes and small changes and writes nothing. Standard applies when docs or traceability are requested, multiple sessions or components are involved, or a shared contract changes. Full applies to money, permissions, privacy, safety, regulated data, multi-consumer migrations, multiple teams or long-lived production systems. A high-risk trigger is not silenced by asking for quick.
+
+### What does Converge mode do?
+
+After implementation, Converge compares code and tests against the locked spec. It never edits code, tests or requirements. It records docs/EVIDENCE.md only from user-reported command output, separates code observations (Observed, Partial, Missing) from test results (Pass, Fail, Unverified), updates tasks and Full phase gates only when evidence supports them, and reports requirement drift.
+
+### What does verify_specs.py check, and what does it not check?
+
+It checks required files, exact heading order, non-empty prose, assumptions, symmetric DEC and FR/NFR links, alternatives and risks, optional contracts, task statuses and dependencies, test coverage, evidence rows, change logs, phase gates, placeholders, AGENTS.md routing, .arc-specs.json and Mermaid fences. It does not judge whether the architecture is right, requirements are complete, referenced tests exist or pass, or deployment works. Exit 0 means structurally traceable, not that the plan is good or the build is done.
+
+### Can I use it on an existing repository or for client projects?
+
+Yes. Arc Specs keeps living specs, updates affected sections while keeping unaffected IDs stable, archives superseded plans under docs/changes/ when you want history, and appends to evidence. Run it in each project or client folder. The MIT license lets you use, modify and share it while keeping the copyright notice.
+
+## Install and update questions
+
+### The skill is installed, but my agent doesn't seem to use it. What now?
+
+Start a new session in the project where you installed it, then ask a task in plain language, for example: Plan user invitations with a decision ledger and traceable requirements. In Claude Code you can also check the skill appears in the slash menu, or run /reload-plugins after installing the plugin. For a manual copy, confirm the folder contains SKILL.md at its root.
+
+### python, python3 or py is not found.
+
+The installer and validator need Python 3.10 or newer. On Windows try py -3; on macOS and Linux try python3. If you cannot install Python, use the manual copy route: the skill itself is plain Markdown, though you will not be able to run the optional validator or installer.
+
+### I installed it twice: as a skill and as the Claude Code plugin. Is that a problem?
+
+They load under different names, so nothing breaks, but you only need one. A standalone skill is invoked as /arc-specs; the plugin skill is namespaced as /arc-specs:arc-specs. Keep whichever update path you prefer and remove the other.
+
+### What is the slash command for the Claude Code plugin?
+
+Plugin skills are namespaced by plugin name, so the command is /arc-specs:arc-specs. You rarely need to type it: describe the task in plain language and Claude loads the skill when it matches. With a standalone install the command is /arc-specs.
+
+### Will updating or reinstalling erase my project documents?
+
+No. docs/SPEC.md, docs/PLAN.md, docs/DECISIONS.md and docs/EVIDENCE.md live in your project. The installer replaces only the installed skill files. Back up project documents like any other repository files; they are plain Markdown.
+
+### How do I know which version I have?
+
+Check the plugin manifest or the GitHub releases page for the latest release. This site documents version 2.3.0, reviewed 31 Dec 2026.
+
+### Can I install it in more than one agent on the same machine?
+
+Yes. Use the installer with --skills-dir for each host, or keep one manual copy in .agents/skills/arc-specs/ that is read by Antigravity, OpenCode, Codex, Cursor and most Agent Skills hosts. Claude Code reads .claude/skills/arc-specs/.
+
+## Source repository layout
+
+- SKILL.md: hub with router, profiles, quick path, mode contracts and command policy
+- references/: 6 reference guides loaded on demand
+- scripts/: verify_specs.py, install.py and build_plugins.py
+- hooks/: optional user-installed pre-commit hook
+- evals/: behavioral scenarios and scoring rubric
+- plugins/: five generated installable plugin packages
+- site/: Astro source for the website
+- docs/: built static site deployed to GitHub Pages
+- assets/: README banner and brand assets
+- README.md: full documentation and FAQ
+- LICENSE: MIT
