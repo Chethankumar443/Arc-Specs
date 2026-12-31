@@ -148,7 +148,7 @@ class InstallerTests(unittest.TestCase):
         validator = dest / "scripts" / "verify_specs.py"
         hook_path, backup = installer.install_hook(project, validator)
         self.assertIsNone(backup)
-        self.assertEqual(hook_path, project / ".git" / "hooks" / "pre-commit")
+        self.assertEqual(hook_path, (project / ".git" / "hooks" / "pre-commit").resolve())
         content = hook_path.read_text(encoding="utf-8")
         self.assertIn(installer.HOOK_MARKER, content)
         self.assertNotIn(installer.HOOK_PLACEHOLDER, content)
@@ -177,7 +177,7 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("echo old hook", hook_path.read_text(encoding="utf-8"))
 
         installed, backup = installer.install_hook(project, validator, force=True)
-        self.assertEqual(installed, hook_path)
+        self.assertEqual(installed, hook_path.resolve())
         self.assertIsNotNone(backup)
         assert backup is not None
         self.assertTrue(backup.name.startswith("pre-commit.arc-specs-backup"))
@@ -185,7 +185,7 @@ class InstallerTests(unittest.TestCase):
         self.assertIn(installer.HOOK_MARKER, hook_path.read_text(encoding="utf-8"))
 
         again, no_backup = installer.install_hook(project, validator)
-        self.assertEqual(again, hook_path)
+        self.assertEqual(again, hook_path.resolve())
         self.assertIsNone(no_backup)
 
     def test_hook_numbered_backup_when_default_backup_exists(self) -> None:
@@ -207,7 +207,7 @@ class InstallerTests(unittest.TestCase):
         git_dir = self.root / "real-git" / "worktrees" / "wt"
         git_dir.mkdir(parents=True)
         (project / ".git").write_text(f"gitdir: {git_dir.as_posix()}\n", encoding="utf-8")
-        self.assertEqual(installer.resolve_git_hooks_dir(project), git_dir / "hooks")
+        self.assertEqual(installer.resolve_git_hooks_dir(project), (git_dir / "hooks").resolve())
 
     def test_hook_rejects_non_git_project(self) -> None:
         project = self.root / "not-a-repo"
